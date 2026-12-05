@@ -1,0 +1,51 @@
+PHOTOS DU SITE LA PLAZZA
+========================
+
+Pour remplacer une photo provisoire par une vraie photo :
+  1. Enregistrez la photo au format .jpg (1200 à 1600 px de large, moins de 400 Ko si possible).
+  2. Donnez-lui exactement le nom ci-dessous (minuscules, sans espace ni accent).
+  3. Déposez-la dans le bon dossier. C'est tout : le site l'utilise automatiquement.
+
+Pour voir ce qui manque : ouvrez photos.html dans le navigateur.
+Pour voir le nom de chaque image directement sur le site : ouvrez index.html?photos
+
+Ajouter un plat ou une boisson : modifiez assets/js/contenu.js (les noms de photos suivent son « id »).
+
+images/site/   (paysage sauf indication)
+   accueil.jpg   Grande photo d'accueil (fond)
+   cadre-1.jpg   Accueil · cadre 1 (portrait)
+   cadre-2.jpg   Accueil · cadre 2 (carré)
+   cadre-3.jpg   Accueil · cadre 3 (paysage)
+   rez-de-chaussee.jpg   Espace · rez-de-chaussée
+   mezzanine.jpg   Espace · mezzanine
+   galerie-1.jpg   Galerie · grande photo (portrait)
+   galerie-2.jpg   Galerie · photo 2
+   galerie-3.jpg   Galerie · photo 3
+   galerie-4.jpg   Galerie · bandeau (paysage large)
+
+images/plats/   (paysage 4:3 — photo 1 = photo principale)
+   salade-de-saison-1.jpg   Salade de saison · photo 1 (principale)
+   salade-de-saison-2.jpg   Salade de saison · photo 2
+   brochettes-de-boeuf-1.jpg   Brochettes de bœuf · photo 1 (principale)
+   brochettes-de-boeuf-2.jpg   Brochettes de bœuf · photo 2
+   poulet-dg-1.jpg   Poulet DG · photo 1 (principale)
+   poulet-dg-2.jpg   Poulet DG · photo 2
+   poulet-dg-3.jpg   Poulet DG · photo 3
+   poisson-braise-1.jpg   Poisson braisé · photo 1 (principale)
+   poisson-braise-2.jpg   Poisson braisé · photo 2
+   poisson-braise-3.jpg   Poisson braisé · photo 3
+   egusi-aux-viandes-1.jpg   Egusi aux viandes · photo 1 (principale)
+   egusi-aux-viandes-2.jpg   Egusi aux viandes · photo 2
+   riz-saute-1.jpg   Riz sauté tomate et œuf · photo 1 (principale)
+   riz-saute-2.jpg   Riz sauté tomate et œuf · photo 2
+   fruits-frais-1.jpg   Fruits frais · photo 1 (principale)
+   fruits-frais-2.jpg   Fruits frais · photo 2
+
+images/boissons/   (portrait 3:4, fond sombre ou neutre)
+   gingembre.jpg   Jus de gingembre
+   ananas.jpg   Jus d'ananas
+   bissap.jpg   Bissap
+   citronnade.jpg   Citronnade
+   biere.jpg   Bière fraîche
+   eau.jpg   Eau minérale
+

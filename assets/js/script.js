@@ -1,0 +1,363 @@
+/* Le contenu (plats, boissons, horaires, photos) se modifie dans assets/js/contenu.js.
+   Les photos se gèrent dans le dossier images/ (voir photos.html). */
+const JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+initPhotos();
+
+/* Titre lettre par lettre */
+const title = document.getElementById('title');
+[..."La Plazza"].forEach((c,i)=>{
+  const s=document.createElement('span');
+  s.textContent=c===' '?'\u00A0':c;
+  s.style.animationDelay=(0.3+i*0.09)+'s';
+  s.setAttribute('aria-hidden','true');
+  title.appendChild(s);
+});
+
+/* Nav */
+const nav=document.getElementById('nav'), links=document.getElementById('links'), burger=document.getElementById('burger');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+function closeNav(){links.classList.remove('open');burger.classList.remove('x');nav.classList.remove('menu-open');burger.setAttribute('aria-expanded',false);document.body.classList.remove('nav-lock')}
+burger.onclick=()=>{const o=links.classList.toggle('open');burger.classList.toggle('x',o);nav.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);document.body.classList.toggle('nav-lock',o)};
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
+document.addEventListener('click',e=>{if(links.classList.contains('open')&&!nav.contains(e.target))closeNav()});
+/* Statut ouvert / fermé */
+(function(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'numeric',minute:'numeric',hour12:false,timeZone:'Africa/Douala'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), now=(+p.hour%24)+(+p.minute)/60;
+  const t=HOURS[day]; let open=false,text;
+  if(t&&now>=t[0]&&now<t[1]){open=true;text='Ouvert · ferme à '+t[1]+'h00'}
+  else if(t&&now<t[0]){text='Fermé · Ouvre à '+t[0]+':00'}
+  else{
+    for(let k=1;k<=7;k++){const n=HOURS[(day+k)%7];if(n){text='Fermé · Rouvre '+(k===1?'demain':JOURS[(day+k)%7])+' à '+n[0]+':00';break}}
+  }
+  document.getElementById('dot').classList.toggle('open',open);
+  document.getElementById('state').textContent=text||'Fermé';
+  const h=document.getElementById('hoursText');
+  if(h){const today=HOURS[day];h.textContent=today?"Aujourd'hui : "+today[0]+'h00 – '+today[1]+'h00':'Fermé aujourd\'hui'}
+})();
+
+/* Apparition au scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* Espaces : « Réserver ici » pré-remplit le formulaire */
+document.querySelectorAll('[data-space]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`input[name=espace][value="${a.dataset.space}"]`);if(r)r.checked=true}));
+
+/* Menu : grille filtrable */
+const money=n=>n.toLocaleString('fr-FR')+' FCFA';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ITEMS=Object.fromEntries([...PLATS.map(d=>[d.id,{...d,kind:'plat'}]),...BOISSONS.map(b=>[b.id,{...b,kind:'boisson'}])]);
+const cart=new Map();
+const list=$('menuList'), fEl=$('filters');
+const spice=n=>n?'🌶️'.repeat(n):'Doux';
+PLATS.forEach(d=>{
+  const a=document.createElement('article');
+  a.className='dish'+(d.tags.includes('Signature')?' sig':'');a.dataset.cat=d.cat;a.dataset.id=d.id;
+  a.innerHTML=`<button class="ph" data-open="${d.id}" aria-label="Voir la fiche : ${esc(d.name)}"><img alt="" decoding="async" loading="lazy" draggable="false"><span class="ph-n">${d.photos.length>1?d.photos.length+' photos':''}</span></button>
+  <div class="tags">${d.tags.map(t=>`<span class="${t==='Signature'?'star':''}">${esc(t)}</span>`).join('')}</div>
+  <div class="body"><div class="meta"><span>${esc(d.cat)}</span>${d.time?`<span>${esc(d.time)}</span>`:''}<span>${spice(d.spice)}</span></div>
+  <h3><button class="ttl" data-open="${d.id}">${esc(d.name)}</button></h3><p>${esc(d.desc)}</p>
+  <div class="row">${d.price?`<span class="price">${money(d.price)}</span>`:''}<button class="more2" data-open="${d.id}">Détails</button><button class="add" data-id="${d.id}">Ajouter</button></div></div>`;
+  const im=a.querySelector('.ph img');
+  im.addEventListener('load',()=>im.classList.add('ok'));
+  setPhoto(im,`plats/${d.id}-1`,d.photos[0],()=>{a.querySelector('.ph').classList.add('noimg');im.remove()});
+  list.appendChild(a);
+});
+list.classList.add('all');
+const cats=['Tout',...new Set(PLATS.map(d=>d.cat))];
+cats.forEach((c,i)=>{
+  const b=document.createElement('button'),n=c==='Tout'?PLATS.length:PLATS.filter(d=>d.cat===c).length;
+  b.innerHTML=`${esc(c)}<small>${n}</small>`;b.setAttribute('aria-pressed',!i);if(!i)b.className='on';
+  b.onclick=()=>{
+    fEl.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+    list.querySelectorAll('.dish').forEach(it=>it.classList.toggle('hide',!(c==='Tout'||it.dataset.cat===c)));list.classList.toggle('all',c==='Tout');
+    b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  };
+  fEl.appendChild(b);
+});
+
+/* Boissons : carte façon « carte des vins » + vitrine */
+let svgN=0;
+function drinkSVG(b){
+  const n=++svgN,c=b.color,g='#c9a24a';
+  const shapes={
+    verre:'M36 44h48l-5 124a9 9 0 0 1-9 8H50a9 9 0 0 1-9-8z',
+    chope:'M38 34h44l-7 138a8 8 0 0 1-8 7H53a8 8 0 0 1-8-7z',
+    bouteille:'M52 14h16v34c0 9 15 15 15 34v90a8 8 0 0 1-8 8H45a8 8 0 0 1-8-8V82c0-19 15-25 15-34z'
+  };
+  const s=b.shape in shapes?b.shape:'verre', P=shapes[s], top=s==='bouteille'?92:s==='chope'?52:68;
+  const extra=s==='verre'?`<rect x="48" y="${top+16}" width="15" height="15" rx="2" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".35" transform="rotate(14 55 ${top+23})"/><rect x="62" y="${top+34}" width="13" height="13" rx="2" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".3" transform="rotate(-9 68 ${top+40})"/><path d="M74 20L64 ${top+40}" stroke="${g}" stroke-width="2.4" stroke-linecap="round"/><circle cx="84" cy="44" r="11" fill="none" stroke="${g}" stroke-width="1.4"/><path d="M84 33v22M73 44h22M76 36l16 16M92 36L76 52" stroke="${g}" stroke-width=".7" opacity=".7"/>`
+    :s==='chope'?`<path d="M38 ${top-2}q6-9 12-2t11-3 11 2 10 0v10H38z" fill="#f7efd9"/>`
+    :`<rect x="41" y="112" width="38" height="40" rx="3" fill="none" stroke="${g}" stroke-width="1"/><text x="60" y="136" text-anchor="middle" font-size="7" letter-spacing="1.5" fill="${g}" font-family="Manrope,sans-serif">${esc(b.name.split(' ')[0].toUpperCase())}</text><rect x="50" y="6" width="20" height="10" rx="2" fill="${g}"/>`;
+  return `<svg viewBox="0 0 120 200" class="dsvg" role="img" aria-label="${esc(b.name)}"><defs><clipPath id="dc${n}"><path d="${P}"/></clipPath><linearGradient id="dg${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".6"/></linearGradient></defs>
+  <ellipse cx="60" cy="186" rx="34" ry="5" fill="${g}" opacity=".18"/>
+  <path d="${P}" fill="#fff" fill-opacity=".05"/>
+  <g clip-path="url(#dc${n})"><rect x="0" y="${top}" width="120" height="200" fill="url(#dg${n})"/><g class="bub"><circle cx="54" cy="160" r="1.6"/><circle cx="64" cy="150" r="1.2"/><circle cx="58" cy="170" r="1"/><circle cx="68" cy="165" r="1.4"/></g><path d="M44 ${top+6}v80" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/></g>
+  ${extra}<path d="${P}" fill="none" stroke="${g}" stroke-width="1.4"/></svg>`;
+}
+/* vraie photo images/boissons/<id>.jpg, sinon le dessin */
+function drinkVisual(b){
+  const w=document.createElement('div');w.className='dv';
+  const im=document.createElement('img');im.alt=b.name;im.decoding='async';im.loading='lazy';
+  w.appendChild(im);
+  setPhoto(im,`boissons/${b.id}`,null,()=>{im.remove();w.insertAdjacentHTML('beforeend',drinkSVG(b));w.classList.add('drawn')});
+  return w;
+}
+const dList=$('drinkList'), scV=$('scVisual'), scVis={};
+[...new Set(BOISSONS.map(b=>b.cat))].forEach(cat=>{
+  const g=document.createElement('div');g.className='wl-group';
+  g.innerHTML=`<h3 class="wl-cat"><span>${esc(cat)}</span></h3><ul></ul>`;
+  const ul=g.querySelector('ul');
+  BOISSONS.filter(b=>b.cat===cat).forEach(b=>{
+    const li=document.createElement('li');li.className='wl-item';li.dataset.id=b.id;
+    li.innerHTML=`<span class="wl-thumb"></span><div class="wl-main"><div class="wl-line"><span class="wl-name">${esc(b.name)}</span><i class="wl-dots" aria-hidden="true"></i><span class="wl-vol">${esc(b.vol)}</span>${b.price?`<span class="wl-price">${money(b.price)}</span>`:''}</div><p class="wl-desc">${esc(b.desc)}</p></div><button class="add wl-add" data-id="${b.id}" aria-label="Ajouter ${esc(b.name)}">Ajouter</button>`;
+    li.querySelector('.wl-thumb').appendChild(drinkVisual(b));
+    const show=()=>showDrink(b.id);
+    li.addEventListener('pointerenter',show);li.addEventListener('focusin',show);
+    ul.appendChild(li);
+  });
+  dList.appendChild(g);
+});
+BOISSONS.forEach(b=>{const v=drinkVisual(b);scVis[b.id]=v;scV.appendChild(v)});
+function showDrink(id){
+  const b=ITEMS[id];
+  Object.entries(scVis).forEach(([k,v])=>v.classList.toggle('on',k===id));
+  dList.querySelectorAll('.wl-item').forEach(li=>li.classList.toggle('cur',li.dataset.id===id));
+  $('showcase').style.setProperty('--c',b.color);
+  $('scCat').textContent=b.cat;$('scName').textContent=b.name;$('scVol').textContent=b.vol+(b.price?' · '+money(b.price):'');
+}
+showDrink(BOISSONS[0].id);
+
+/* Fiche détaillée (modal) */
+const modal=$('modal'), mMain=$('mMain'), mThumbs=$('mThumbs'), mGal=$('mGal');
+let ms=0, mItems=[];
+function slide(n){
+  const els=[...mMain.querySelectorAll('img')];if(!els.length)return;
+  ms=(n+els.length)%els.length;
+  els.forEach((e,k)=>e.classList.toggle('on',k===ms));
+  [...mThumbs.children].forEach((t,k)=>t.classList.toggle('on',k===ms));
+  $('mCount').textContent=`${ms+1} / ${els.length}`;
+}
+async function openModal(id){
+  const d=ITEMS[id];if(!d||d.kind!=='plat')return;
+  $('mCat').textContent=d.cat;$('mTitle').textContent=d.name;$('mLong').textContent=d.long||d.desc;
+  $('mTags').innerHTML=d.tags.map(t=>`<span class="${t==='Signature'?'star':''}">${esc(t)}</span>`).join('');
+  $('mFacts').innerHTML=[['Préparation',d.time],['Piment',spice(d.spice)],['Portion',d.portion],['Accompagnements',d.sides]].filter(f=>f[1]).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
+  $('mComp').innerHTML=d.comp.map(([e,n])=>`<li><span aria-hidden="true">${e}</span>${esc(n)}</li>`).join('');
+  $('mTip').textContent=d.tip||'';$('mTipBox').hidden=!d.tip;
+  $('mPrice').textContent=d.price?money(d.price):'';
+  $('mAdd').dataset.id=id;
+  $('mWa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour La Plazza 👋 Je suis intéressé(e) par : "+d.name+". Est-il disponible aujourd'hui ?")}`;
+  mItems=[];mMain.innerHTML=`<div class="mempty">${esc(d.name)}</div>`;mThumbs.innerHTML='';
+  mGal.className='mgal single noimg';
+  modal.querySelector('.minfo').scrollTop=0;modal.scrollTop=0;
+  renderCart();
+  document.body.style.overflow='hidden';
+  if(!modal.open)modal.showModal();
+  const srcs=(await Promise.all(d.photos.map((p,n)=>{const k=`plats/${d.id}-${n+1}`;return probePhoto(k).then(r=>r?photoUrl(k):p)}))).filter(Boolean);
+  if($('mAdd').dataset.id!==id||!srcs.length)return;
+  mItems=srcs.map((s,n)=>({src:s,alt:d.name,cap:d.name+(srcs.length>1?` · photo ${n+1}`:''),file:`la-plazza-${d.id}-${n+1}.jpg`}));
+  mMain.innerHTML=srcs.map(s=>`<img alt="${esc(d.name)}" src="${s}">`).join('');
+  mThumbs.innerHTML=srcs.length>1?srcs.map((s,n)=>`<button aria-label="Photo ${n+1}"><img alt="" src="${s}"></button>`).join(''):'';
+  [...mThumbs.children].forEach((b,k)=>b.onclick=()=>slide(k));
+  mGal.className='mgal'+(srcs.length<2?' single':'');
+  slide(0);
+}
+function closeModal(){modal.classList.add('out');setTimeout(()=>{modal.close();modal.classList.remove('out')},240)}
+modal.addEventListener('close',()=>{document.body.style.overflow=''});
+modal.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+modal.querySelector('.mclose').onclick=closeModal;
+$('gp').onclick=()=>slide(ms-1);$('gn').onclick=()=>slide(ms+1);
+modal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')slide(ms-1);if(e.key==='ArrowRight')slide(ms+1)});
+mMain.addEventListener('click',e=>{if(e.target.tagName==='IMG')openLB(mItems,ms)});
+$('mZoom').onclick=()=>openLB(mItems,ms);
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openModal(o.dataset.open)});
+
+/* Visionneuse : agrandir et télécharger les photos */
+const lb=$('lb'), lbImg=$('lbImg'), lbStage=$('lbStage');
+let lbList=[], lbI=0, swiped=false;
+const big=s=>s.replace(/([?&])w=\d+/,'$1w=1800'); /* meilleure définition pour les photos provisoires */
+function lbShow(){
+  const it=lbList[lbI];
+  lbImg.classList.remove('z');lbImg.src=it.src;lbImg.alt=it.alt||'';
+  $('lbCap').textContent=it.cap||'';$('lbN').textContent=`${lbI+1} / ${lbList.length}`;
+  lb.classList.toggle('single',lbList.length<2);
+}
+function openLB(list,i=0){
+  if(!list.length)return;
+  lbList=list.map(x=>({...x,src:big(x.src)}));lbI=Math.max(0,i);lbShow();
+  if(!lb.open){lb.showModal();document.body.style.overflow='hidden'}
+}
+const lbGo=k=>{lbI=(lbI+k+lbList.length)%lbList.length;lbShow()};
+$('lbP').onclick=()=>lbGo(-1);$('lbNx').onclick=()=>lbGo(1);$('lbX').onclick=()=>lb.close();
+lb.addEventListener('close',()=>{if(!modal.open)document.body.style.overflow=''});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbStage)lb.close()});
+/* zoom : clic pour zoomer à l'endroit visé, la souris déplace la loupe */
+const aim=e=>{const r=lbStage.getBoundingClientRect();lbImg.style.transformOrigin=`${(e.clientX-r.left-lbImg.offsetLeft)/lbImg.offsetWidth*100}% ${(e.clientY-r.top-lbImg.offsetTop)/lbImg.offsetHeight*100}%`};
+lbImg.addEventListener('click',e=>{if(swiped){swiped=false;return}aim(e);lbImg.classList.toggle('z')});
+lbImg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lbImg.classList.contains('z'))aim(e)});
+/* glisser au doigt pour changer de photo */
+let sx=null;
+lbStage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
+lbStage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50&&!lbImg.classList.contains('z')&&lbList.length>1){swiped=true;lbGo(dx<0?1:-1)}});
+/* téléchargement : fichier direct si possible, sinon ouverture dans un nouvel onglet */
+function save(href,name,tab){const a=document.createElement('a');a.href=href;a.download=name;if(tab){a.target='_blank';a.rel='noopener'}lb.appendChild(a);a.click();a.remove()}
+$('lbDl').onclick=async()=>{
+  const it=lbList[lbI];
+  try{const r=await fetch(it.src,{mode:'cors'});if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());save(u,it.file);setTimeout(()=>URL.revokeObjectURL(u),5000)}
+  catch{save(it.src,it.file,true)}
+};
+/* toutes les photos d'un bloc [data-zoom] s'ouvrent dans la visionneuse */
+document.addEventListener('click',e=>{
+  const img=e.target.closest('[data-zoom] img');if(!img||!img.src)return;
+  const g=img.closest('[data-zoom]').dataset.zoom, seen=new Set();
+  const list=[...document.querySelectorAll(`[data-zoom="${g}"] img`)].filter(i=>i.src&&!seen.has(i.src)&&seen.add(i.src))
+    .map(i=>({src:i.currentSrc||i.src,alt:i.alt,cap:i.alt,file:'la-plazza-'+(i.dataset.photo||'photo').split('/').pop()+'.jpg'}));
+  openLB(list,list.findIndex(x=>x.src===(img.currentSrc||img.src)));
+});
+
+/* Sélection / panier */
+const fab=$('fab'), drawer=$('drawer'), scrim=$('scrim'), lines=$('lines');
+function renderCart(){
+  const items=[...cart.entries()];
+  const count=items.reduce((s,[,q])=>s+q,0);
+  fab.textContent='Ma sélection · '+count;
+  fab.classList.toggle('on',count>0);
+  document.querySelectorAll('.add').forEach(b=>{
+    const q=cart.get(b.dataset.id)||0;
+    b.classList.toggle('in',q>0);b.textContent=q?'Ajouté · '+q:'Ajouter';
+  });
+  lines.innerHTML=items.length?'':'<p class="empty">Votre sélection est vide. Ajoutez des plats ou des boissons depuis la carte.</p>';
+  items.forEach(([id,q])=>{
+    const d=ITEMS[id], row=document.createElement('div');row.className='line';
+    row.innerHTML=`<div>${esc(d.name)}${d.price?`<small>${money(d.price*q)}</small>`:''}</div><div class="qty"><button data-id="${id}" data-d="-1" aria-label="Retirer un">−</button>${q}<button data-id="${id}" data-d="1" aria-label="Ajouter un">+</button></div>`;
+    lines.appendChild(row);
+  });
+  const priced=items.length&&items.every(([id])=>ITEMS[id].price);
+  const total=items.reduce((s,[id,q])=>s+ITEMS[id].price*q,0), name=$('cname').value.trim(), note=$('cnote').value.trim();
+  $('total').hidden=!priced;
+  if(priced)$('totalVal').textContent=money(total);
+  const msg="Bonjour La Plazza 👋\n"+(name?`Je m'appelle ${name}.\n`:'')+`Je souhaite commander (${$('mode').value}) :\n`+items.map(([id,q])=>`• ${q} × ${ITEMS[id].name}`).join('\n')+(priced?`\n\nTotal : ${money(total)}`:'\n\n(Prix à confirmer)')+(note?`\nRemarque : ${note}`:'')+"\n\nMerci de me confirmer la disponibilité.";
+  $('send').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  $('send').style.display=items.length?'':'none';
+  $('opts').hidden=!items.length;
+}
+function addItem(id){
+  cart.set(id,(cart.get(id)||0)+1);renderCart();
+  fab.classList.remove('bump');fab.offsetHeight;fab.classList.add('bump');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.add');if(b&&b.dataset.id)addItem(b.dataset.id)});
+lines.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b)return;
+  const id=b.dataset.id,q=(cart.get(id)||0)+(+b.dataset.d);
+  q>0?cart.set(id,q):cart.delete(id);renderCart();
+});
+let lastFocus;
+const openCart=o=>{
+  drawer.classList.toggle('open',o);scrim.classList.toggle('on',o);drawer.setAttribute('aria-hidden',!o);drawer.inert=!o;
+  document.body.classList.toggle('lock',o);
+  if(o){lastFocus=document.activeElement;$('closeCart').focus()}else if(lastFocus)lastFocus.focus();
+};
+['mode','cname','cnote'].forEach(id=>$(id).addEventListener('input',renderCart));
+fab.onclick=()=>openCart(true);scrim.onclick=$('closeCart').onclick=()=>openCart(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeNav()}});
+renderCart();
+
+/* Surprenez-moi */
+let tt;
+function toast(msg,label,fn){
+  $('toastMsg').textContent=msg;const b=$('toastBtn');b.textContent=label||'';b.style.display=fn?'':'none';b.onclick=()=>{fn&&fn();$('toast').classList.remove('on')};
+  $('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),7000);
+}
+$('surprise').onclick=function(){
+  const btn=this;btn.disabled=true;
+  fEl.firstChild.click();
+  const cards=[...list.children], steps=12+Math.floor(Math.random()*6), win=Math.floor(Math.random()*cards.length);
+  list.scrollIntoView({behavior:'smooth',block:'start'});
+  let n=0,last=-1;
+  (function tick(){
+    cards.forEach(c=>c.classList.remove('glow'));
+    let k=n===steps?win:Math.floor(Math.random()*cards.length);
+    if(k===last&&n!==steps)k=(k+1)%cards.length;last=k;
+    const c=cards[k];c.classList.add('glow');
+    if(n===steps){
+      c.scrollIntoView({behavior:'smooth',block:'center'});
+      const id=c.dataset.id;
+      toast("Aujourd'hui : "+ITEMS[id].name+' !','Voir le plat',()=>openModal(id));
+      btn.disabled=false;setTimeout(()=>c.classList.remove('glow'),6000);return;
+    }
+    n++;setTimeout(tick,140+n*25);
+  })();
+};
+
+/* Avis */
+const qs=[...document.querySelectorAll('.quote')], dots=document.getElementById('dots');let cur=0,timer;
+qs.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Avis '+(i+1));b.onclick=()=>{show(i);restart()};dots.appendChild(b)});
+function show(i){cur=i;qs.forEach((q,k)=>q.classList.toggle('on',k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+function restart(){clearInterval(timer);timer=setInterval(()=>show((cur+1)%qs.length),6500)}
+show(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){restart();$('slider').onmouseenter=()=>clearInterval(timer);$('slider').onmouseleave=restart}
+
+/* Réservation → WhatsApp */
+const rf=$('resForm');
+/* nombre de personnes : boutons − / + */
+rf.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const p=$('rp');p.value=Math.min(+p.max,Math.max(+p.min,(+p.value||0)+(+b.dataset.step)))});
+/* heures fréquentes */
+const times=[...$('times').children], syncTimes=()=>times.forEach(t=>t.classList.toggle('on',t.textContent===$('rh').value));
+times.forEach(t=>t.onclick=()=>{$('rh').value=t.textContent;syncTimes()});
+$('rh').addEventListener('input',syncTimes);syncTimes();
+/* plan Google Maps chargé seulement à la demande (cookies tiers) */
+$('mapLoad').onclick=()=>{const f=$('map').querySelector('iframe');f.src=f.dataset.src;$('map').classList.add('on')};
+$('rd').min=new Date().toISOString().slice(0,10);
+rf.onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(rf);
+  const d=new Date(f.get('date')+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const note=(f.get('note')||'').trim();
+  const msg=`Bonjour La Plazza 👋\nJe souhaite réserver une table :\n• Nom : ${f.get('nom')}\n• Date : ${d}\n• Heure : ${f.get('heure')}\n• Personnes : ${f.get('pers')}\n• Espace : ${f.get('espace')}`+(note?`\n• Remarque : ${note}`:'')+"\n\nMerci de me confirmer.";
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+};
+
+
+/* Pourquoi La Plazza : sauce du chef + éléments flottants */
+(function(){
+  const sec=document.getElementById('why'),zig=document.getElementById('zig'),svg=document.getElementById('sauce');
+  if(!sec||!zig||!svg)return;
+  const paths=[...svg.querySelectorAll('.sp')],drop=document.getElementById('sdrop'),fls=[...sec.querySelectorAll('.fl')];
+  if(!paths[0].getTotalLength)return;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let len=1;
+  function build(){
+    const r=zig.getBoundingClientRect(),W=r.width,H=r.height,small=innerWidth<821;
+    if(!W||!H)return;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const pts=[...zig.querySelectorAll('.ill')].map((el,i)=>{
+      const b=el.getBoundingClientRect();let x=b.left-r.left+b.width/2;
+      if(small)x=W/2+(i%2?1:-1)*W*0.2;
+      return [x,b.top-r.top+b.height/2];
+    });
+    let d=`M${W/2} 0`,p=[W/2,0];
+    pts.concat([[W/2,H]]).forEach(q=>{const m=(p[1]+q[1])/2;d+=`C${p[0]} ${m} ${q[0]} ${m} ${q[0]} ${q[1]}`;p=q});
+    paths.forEach(el=>el.setAttribute('d',d));
+    len=paths[0].getTotalLength();
+    paths.forEach(el=>el.style.strokeDasharray=len);
+    draw();
+  }
+  function draw(){
+    const r=zig.getBoundingClientRect(),vh=innerHeight;
+    const k=calm?1:Math.min(1,Math.max(0,(vh*0.8-r.top)/(r.height+vh*0.1)));
+    paths.forEach(el=>el.style.strokeDashoffset=len*(1-k));
+    const pt=paths[0].getPointAtLength(len*k);
+    drop.setAttribute('cx',pt.x);drop.setAttribute('cy',pt.y);drop.style.opacity=k>0.005?1:0;
+    const s=sec.getBoundingClientRect();
+    if(!calm&&s.bottom>-200&&s.top<vh+200)fls.forEach(el=>{el.style.translate=`0 ${(-s.top*(+el.dataset.s)).toFixed(1)}px`});
+  }
+  let tk=false;
+  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{draw();tk=false})}},{passive:true});
+  addEventListener('resize',build);addEventListener('load',build);
+  document.fonts&&document.fonts.ready.then(build);
+  build();
+})();

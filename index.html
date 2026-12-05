@@ -6,6 +6,8 @@
 <title>La Plazza · Restaurant à Ndogbong, Douala</title>
 <meta name="description" content="La Plazza, restaurant calme et paisible à Fin goudron Ndogbong, Douala. Rez-de-chaussée et mezzanine. Ouvert dès 10h.">
 <meta name="theme-color" content="#17301f">
+<link rel="canonical" href="https://plazza-site.vercel.app/">
+<meta property="og:url" content="https://plazza-site.vercel.app/">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="La Plazza · Restaurant à Ndogbong, Douala">
 <meta property="og:description" content="Un restaurant calme et paisible à Fin goudron Ndogbong, Douala. Rez-de-chaussée et mezzanine.">
@@ -16,13 +18,18 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Manrope:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Manrope:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="logo-mark" viewBox="0 0 48 60" fill="none"><path d="M6 58V24a18 18 0 0 1 36 0v34z" style="stroke:var(--logo-gold,#c9a24a)" stroke-width="1.6"/><path d="M10.5 58V25a13.5 13.5 0 0 1 27 0v33" style="stroke:var(--logo-gold,#c9a24a)" stroke-width=".8" opacity=".55"/><path d="M24 13.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" style="fill:var(--logo-gold,#c9a24a)"/><g stroke="currentColor" stroke-linecap="square"><path d="M20 23v25" stroke-width="2.6"/><path d="M20 23h6a6.8 6.8 0 0 1 0 13.6h-6" stroke-width="2"/><path d="M16 48.2h8M16.5 23h3.5" stroke-width="1.4"/></g></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
 <symbol id="sp-spoon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="16" rx="10" ry="14"/><path d="M32 30v28"/></symbol>
 <symbol id="sp-fork" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6v16a10 10 0 0 0 20 0V6M32 6v22M32 32v26"/></symbol>
 <symbol id="sp-knife" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 6c14 2 14 26 0 34v18"/></symbol>
@@ -32,9 +39,10 @@
 </defs></svg>
 <nav id="nav">
   <div class="wrap">
-    <a href="#top" class="logo">La Plazza</a>
+    <a href="#top" class="logo" aria-label="La Plazza, retour en haut"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-txt">La Plazza<small>Restaurant · Ndogbong</small></span></a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
     <div class="links" id="links">
+      <div class="links-head"><a href="#top" class="links-logo" aria-label="La Plazza, retour en haut"><svg aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-txt">La Plazza<small>Restaurant · Ndogbong</small></span></a></div>
       <a href="#apropos">À propos</a>
       <a href="#espaces">Nos espaces</a>
       <a href="#menu">Menu</a>
@@ -42,27 +50,30 @@
       <a href="#avis">Avis</a>
       <a href="#contact">Contact</a>
       <a href="#reserver" class="btn">Réserver</a>
+      <div class="links-foot"><a href="tel:+237678184930">6 78 18 49 30</a><span>Fin goudron Ndogbong, Douala</span></div>
     </div>
   </div>
 </nav>
 
 <main id="main">
 <header class="hero" id="top">
+  <img class="hero-bg" data-photo="site/accueil" alt="" fetchpriority="high">
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap hero-grid">
     <div class="hero-text">
+    <svg class="hero-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
     <span class="tag hand">Bienvenue à Ndogbong !</span>
     <h1 id="title" aria-label="La Plazza"></h1>
     <p>Un restaurant calme et paisible à Ndogbong, Douala : prenez le temps de bien manger, en salle ou à la mezzanine.</p>
     <div class="cta">
-      <a href="#reserver" class="btn">Réserver une table</a>
+      <a href="#reserver" class="btn">Réserver une table <span class="arr-i" aria-hidden="true">→</span></a>
       <a href="#menu" class="btn ghost">Voir le menu</a>
     </div>
     </div>
-    <div class="frames">
-      <figure class="fr f1"><img src="https://images.unsplash.com/photo-1741873826205-27710f241294?auto=format&fit=crop&w=700&q=70" alt="La salle du restaurant" decoding="async"></figure>
-      <figure class="fr f2"><img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=700&q=70" alt="Tables en bois de la mezzanine" decoding="async"></figure>
-      <figure class="fr f3"><img src="https://images.unsplash.com/photo-1740018187559-fdc2480b88c7?auto=format&fit=crop&w=700&q=70" alt="Convives attablés" decoding="async"></figure>
+    <div class="frames" data-zoom="accueil">
+      <figure class="fr f1"><img data-photo="site/cadre-1" alt="La salle du restaurant" decoding="async"></figure>
+      <figure class="fr f2"><img data-photo="site/cadre-2" alt="Tables en bois de la mezzanine" decoding="async"></figure>
+      <figure class="fr f3"><img data-photo="site/cadre-3" alt="Convives attablés" decoding="async"></figure>
     </div>
   </div>
   <div class="status"><span class="dot" id="dot"></span><span id="state">Ouvre à 10:00</span></div>
@@ -99,88 +110,112 @@
   </div>
 </section>
 
-<section class="spaces" id="espaces">
+<section class="spaces" id="espaces" aria-labelledby="spacesT">
   <div class="wrap">
-    <h2 class="rv">Choisissez votre place.</h2>
-    <div class="tabs rv" role="tablist" id="tabs">
-      <span class="pill" id="pill"></span>
-      <button role="tab" id="tab0" aria-controls="panel0" aria-selected="true" data-t="0">Rez-de-chaussée</button>
-      <button role="tab" id="tab1" aria-controls="panel1" aria-selected="false" data-t="1">Mezzanine</button>
+    <header class="sec-head rv">
+      <span class="eyebrow">Nos espaces</span>
+      <h2 id="spacesT">Choisissez <em>votre place</em></h2>
+      <p>Deux ambiances sous le même toit : la convivialité du rez-de-chaussée ou le calme de la mezzanine.</p>
+    </header>
+    <div class="rooms">
+      <article class="room rv">
+        <div class="room-pic" data-zoom="espaces"><div class="in"><img data-photo="site/rez-de-chaussee" alt="La salle du rez-de-chaussée" loading="lazy"></div><span class="room-n" aria-hidden="true">I</span></div>
+        <div class="room-txt">
+          <span class="room-k">Au niveau de la rue</span>
+          <h3>Rez-de-chaussée</h3>
+          <p>Une grande salle lumineuse, facile d'accès, parfaite pour les groupes et les repas conviviaux.</p>
+          <dl class="room-f"><div><dt>Ambiance</dt><dd>Lumineuse et conviviale</dd></div><div><dt>Idéal pour</dt><dd>Groupes, familles, déjeuners</dd></div></dl>
+          <a class="room-cta" href="#reserver" data-space="Rez-de-chaussée">Réserver au rez-de-chaussée</a>
+        </div>
+      </article>
+      <article class="room rv">
+        <div class="room-pic" data-zoom="espaces"><div class="in"><img data-photo="site/mezzanine" alt="La mezzanine" loading="lazy"></div><span class="room-n" aria-hidden="true">II</span></div>
+        <div class="room-txt">
+          <span class="room-k">Un étage plus haut</span>
+          <h3>Mezzanine</h3>
+          <p>Un espace en hauteur, plus intime et plus silencieux, pour discuter ou se poser tranquillement.</p>
+          <dl class="room-f"><div><dt>Ambiance</dt><dd>Intime et paisible</dd></div><div><dt>Idéal pour</dt><dd>Tête-à-tête, discussions</dd></div></dl>
+          <a class="room-cta" href="#reserver" data-space="Mezzanine">Réserver à la mezzanine</a>
+        </div>
+      </article>
     </div>
-    <div class="panel on" id="panel0" role="tabpanel" aria-labelledby="tab0" data-p="0">
-      <div class="scene"><i></i><i></i><em>Au niveau de la rue</em></div>
-      <div><h3>Rez-de-chaussée</h3><p>Une grande salle lumineuse, facile d'accès, parfaite pour les groupes et les repas conviviaux.</p></div>
-    </div>
-    <div class="panel" id="panel1" role="tabpanel" aria-labelledby="tab1" data-p="1">
-      <div class="scene up"><i></i><i></i><em>Un étage plus haut</em></div>
-      <div><h3>Mezzanine</h3><p>Un espace en hauteur, plus intime et plus silencieux, pour discuter ou se poser tranquillement.</p></div>
-    </div>
-    <div class="gallery rv" aria-label="Photos de La Plazza">
-      <div class="g1" role="img" aria-label="Ambiance de la salle"></div>
-      <div class="g2" role="img" aria-label="Plat du restaurant"></div>
-      <div class="g3" role="img" aria-label="Plat du restaurant"></div>
-      <div class="g4" role="img" aria-label="Ambiance de la mezzanine"></div>
+    <p class="gal-head rv">En images</p>
+    <div class="gallery rv" aria-label="Photos de La Plazza" data-zoom="espaces">
+      <figure class="g1"><img data-photo="site/galerie-1" alt="Ambiance de la salle" loading="lazy"></figure>
+      <figure class="g2"><img data-photo="site/galerie-2" alt="Plat du restaurant" loading="lazy"></figure>
+      <figure class="g3"><img data-photo="site/galerie-3" alt="Plat du restaurant" loading="lazy"></figure>
+      <figure class="g4"><img data-photo="site/galerie-4" alt="Ambiance de la mezzanine" loading="lazy"></figure>
     </div>
   </div>
 </section>
 
-<section class="board" id="menu">
-  <div class="awning" aria-hidden="true"></div>
+<section class="board" id="menu" aria-labelledby="menuT">
   <div class="wrap">
-    <div class="menu-head">
-      <div>
-        <span class="hand rv">Aujourd'hui au menu</span>
-        <h2 class="rv">La carte du quartier.</h2>
-        <p class="lead rv">Faites défiler les plats, ouvrez une fiche pour tout savoir, puis ajoutez à votre sélection.</p>
-      </div>
-      <button class="surprise rv" id="surprise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Surprenez-moi</button>
-    </div>
-    <div class="filters rv" id="filters"></div>
+    <header class="sec-head rv">
+      <span class="eyebrow">Aujourd'hui au menu</span>
+      <h2 id="menuT">La carte <em>du quartier</em></h2>
+      <p>Une cuisine généreuse, préparée à la commande. Touchez un plat pour tout savoir, puis ajoutez-le à votre sélection.</p>
+      <button class="surprise" id="surprise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Surprenez-moi</button>
+    </header>
   </div>
-  <div class="rail" id="menuList" tabindex="0" role="region" aria-label="Carrousel des plats"></div>
-  <div class="wrap ctrl">
-    <button class="arr" id="prev" aria-label="Plats précédents">←</button>
-    <div class="prog"><i id="prog"></i></div>
-    <button class="arr" id="next" aria-label="Plats suivants">→</button>
+  <div class="filters-bar"><div class="wrap"><div class="filters" id="filters" role="toolbar" aria-label="Catégories du menu"></div></div></div>
+  <div class="wrap">
+    <div class="menu-grid" id="menuList"></div>
   </div>
-  <div style="height:clamp(60px,8vw,100px)"></div>
 </section>
 
-<section class="drinks" id="boissons">
+<section class="cellar" id="boissons" aria-labelledby="drinksT">
   <div class="wrap">
-    <span class="hand rv">Pour accompagner</span>
-    <h2 class="rv">Les boissons.</h2>
-    <p class="lead rv">Bien fraîches, en bouteille ou au verre. Le contenu est indiqué sous chaque boisson.</p>
-  </div>
-  <div class="rail rail-d" id="drinkRail" tabindex="0" role="region" aria-label="Carrousel des boissons"></div>
-  <div class="wrap ctrl ctrl-d">
-    <button class="arr" id="dprev" aria-label="Boissons précédentes">←</button>
-    <div class="prog"><i id="dprog"></i></div>
-    <button class="arr" id="dnext" aria-label="Boissons suivantes">→</button>
+    <header class="cellar-head rv">
+      <span class="eyebrow">La carte des boissons</span>
+      <h2 id="drinksT">Pour accompagner <em>votre repas</em></h2>
+      <p>Jus pressés maison, bières et eaux, servis bien frais.</p>
+    </header>
+    <div class="cellar-grid">
+      <figure class="showcase rv" id="showcase" aria-hidden="true">
+        <div class="arch"><div class="arch-in" id="scVisual" data-zoom="boissons"></div></div>
+        <figcaption><span class="sc-cat" id="scCat"></span><b id="scName"></b><span class="sc-vol" id="scVol"></span></figcaption>
+      </figure>
+      <div class="wine-list" id="drinkList" data-zoom="boissons"></div>
+    </div>
   </div>
 </section>
 
 <dialog class="modal" id="modal" aria-labelledby="mTitle">
   <button class="mclose" aria-label="Fermer">&times;</button>
   <div class="mgrid">
-    <div class="mgal">
-      <div class="mstage"><div class="mmain" id="mMain"></div>
-        <button class="garr p" id="gp" aria-label="Image précédente">←</button><button class="garr n" id="gn" aria-label="Image suivante">→</button></div>
-      <div class="mthumbs" id="mThumbs"></div>
+    <div class="mgal single noimg" id="mGal">
+      <div class="mmain" id="mMain"></div>
+      <span class="mcount" id="mCount"></span>
+      <button class="garr p" id="gp" aria-label="Photo précédente">←</button><button class="garr n" id="gn" aria-label="Photo suivante">→</button>
+      <div class="mtools"><div class="mthumbs" id="mThumbs"></div><button class="mzoom" id="mZoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span>Agrandir</span></button></div>
     </div>
     <div class="minfo">
-      <span class="mcat" id="mCat"></span>
+      <span class="eyebrow mcat" id="mCat"></span>
       <h3 id="mTitle"></h3>
+      <div class="mtags" id="mTags"></div>
       <p id="mLong"></p>
       <dl class="facts2" id="mFacts"></dl>
+      <p class="mh">Dans l'assiette</p>
       <ul class="chips" id="mComp" aria-label="Composition"></ul>
-      <p class="tip" id="mTipBox"><b>Notre conseil :</b> <span id="mTip"></span></p>
+      <p class="tip" id="mTipBox"><b>Le conseil de la maison</b><span id="mTip"></span></p>
       <div class="mact">
+        <span class="mprice" id="mPrice"></span>
         <button class="btn add" id="mAdd">Ajouter à ma sélection</button>
         <a class="btn alt" id="mWa" target="_blank" rel="noopener">Demander sur WhatsApp</a>
       </div>
     </div>
   </div>
+</dialog>
+<dialog class="lb" id="lb" aria-label="Photo agrandie">
+  <div class="lb-bar">
+    <span class="lb-cap" id="lbCap"></span><span class="lb-n" id="lbN"></span>
+    <button class="lb-btn" id="lbDl"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Télécharger</span></button>
+    <button class="lb-btn lb-x" id="lbX" aria-label="Fermer">&times;</button>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <button class="lb-arr p" id="lbP" aria-label="Photo précédente">←</button><button class="lb-arr n" id="lbNx" aria-label="Photo suivante">→</button>
+  <p class="lb-hint">Cliquez sur la photo pour zoomer · flèches pour naviguer</p>
 </dialog>
 <button class="fab" id="fab">Ma sélection</button>
 <div class="scrim" id="scrim"></div>
@@ -199,7 +234,10 @@
 
 <section class="reviews" id="avis">
   <div class="wrap">
-    <h2 class="rv">Ce que disent nos clients.</h2>
+    <header class="sec-head rv">
+      <span class="eyebrow">Avis Google</span>
+      <h2>Ce que disent <em>nos clients</em></h2>
+    </header>
     <div class="score rv"><b>4,8</b><span>sur 5 · Avis Google</span></div>
     <div class="slider rv" id="slider">
       <div class="quote on"><p>Bel espace. Rez-de-chaussée et mezzanine. Le restaurant est bien situé, à quelques dizaines de mètres de Fin goudron Ndogbong.</p><cite>Emmanuel BOO · Local Guide</cite></div>
@@ -211,39 +249,60 @@
   </div>
 </section>
 
-<section class="book" id="reserver">
-  <div class="wrap contact">
-    <div class="rv">
-      <h2>Réservez votre table.</h2>
-      <p class="lead">Choisissez votre créneau : votre demande part sur WhatsApp et le restaurant vous confirme la disponibilité.</p>
-      <p class="hint" style="margin-top:14px">Vous préférez parler ? Appelez le <a href="tel:+237678184930"><u>6 78 18 49 30</u></a>.</p>
+<section class="book" id="reserver" aria-labelledby="bookT">
+  <div class="wrap book-grid">
+    <div class="book-intro rv">
+      <span class="eyebrow">Réservation</span>
+      <h2 id="bookT">Réservez <em>votre table</em></h2>
+      <p class="lead">Choisissez votre créneau : votre demande s'ouvre dans WhatsApp, déjà rédigée, et le restaurant vous confirme la disponibilité.</p>
+      <ol class="book-steps">
+        <li><b>Vous choisissez</b><span>La date, l'heure et votre espace.</span></li>
+        <li><b>WhatsApp s'ouvre</b><span>Avec votre demande prête à envoyer.</span></li>
+        <li><b>Nous confirmons</b><span>Votre table, par message.</span></li>
+      </ol>
+      <p class="book-call">Vous préférez parler ? <a href="tel:+237678184930">6 78 18 49 30</a></p>
     </div>
     <form class="res rv" id="resForm">
-      <div class="field"><label for="rn">Nom</label><input id="rn" name="nom" required autocomplete="name"></div>
-      <div class="field"><label for="rp">Personnes</label><input id="rp" name="pers" type="number" min="1" max="40" value="2" required></div>
+      <div class="res-head"><svg aria-hidden="true"><use href="#logo-mark"/></svg><span>Demande de réservation</span></div>
+      <div class="field wide"><label for="rn">Votre nom</label><input id="rn" name="nom" required autocomplete="name" placeholder="Ex. Marie Ngo"></div>
+      <div class="field wide"><label for="rp">Personnes</label><div class="stepper"><button type="button" data-step="-1" aria-label="Une personne de moins">−</button><input id="rp" name="pers" type="number" min="1" max="40" value="2" required inputmode="numeric"><button type="button" data-step="1" aria-label="Une personne de plus">+</button></div></div>
       <div class="field"><label for="rd">Date</label><input id="rd" name="date" type="date" required></div>
       <div class="field"><label for="rh">Heure</label><input id="rh" name="heure" type="time" value="12:30" required></div>
-      <div class="field full"><label for="re">Espace</label><select id="re" name="espace"><option>Pas de préférence</option><option>Rez-de-chaussée</option><option>Mezzanine</option></select></div>
-      <div class="field full"><label for="rm">Remarque (facultatif)</label><textarea id="rm" name="note" placeholder="Anniversaire, chaise bébé, etc."></textarea></div>
-      <button class="btn full" type="submit">Envoyer sur WhatsApp</button>
+      <div class="field full"><div class="times" id="times" role="group" aria-label="Heures fréquentes"><button type="button">12:00</button><button type="button">12:30</button><button type="button">13:00</button><button type="button">19:00</button><button type="button">19:30</button><button type="button">20:00</button></div></div>
+      <fieldset class="field full seg"><legend>Espace</legend><div class="seg-opts">
+        <label><input type="radio" name="espace" value="Pas de préférence" checked><span>Sans préférence</span></label>
+        <label><input type="radio" name="espace" value="Rez-de-chaussée"><span>Rez-de-chaussée</span></label>
+        <label><input type="radio" name="espace" value="Mezzanine"><span>Mezzanine</span></label></div>
+      </fieldset>
+      <div class="field full"><label for="rm">Remarque <i>(facultatif)</i></label><textarea id="rm" name="note" placeholder="Anniversaire, chaise bébé, allergie…"></textarea></div>
+      <button class="btn full" type="submit">Envoyer la demande sur WhatsApp <span class="arr-i" aria-hidden="true">→</span></button>
+      <p class="res-note">Aucune donnée n'est enregistrée sur ce site : votre demande s'ouvre simplement dans WhatsApp. <a href="confidentialite.html">En savoir plus</a></p>
     </form>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap contact">
+<section class="visit" id="contact" aria-labelledby="visitT">
+  <div class="wrap visit-grid">
     <div class="rv">
-      <h2>Venez nous voir.</h2>
-      <p class="lead">Fin goudron Ndogbong, Douala. Appelez-nous pour réserver une table.</p>
-      <div class="info">
-        <div><b>Adresse</b>Fin goudron Ndogbong, Douala<br>Plus Code : 3Q73+64</div>
-        <div><b>Horaires</b><span id="hoursText">Ouvre à 10:00</span></div>
-        <div><b>Téléphone</b><a href="tel:+237678184930">6 78 18 49 30</a> · <a href="https://wa.me/237678184930" target="_blank" rel="noopener">WhatsApp</a></div>
-      </div>
+      <span class="eyebrow">Nous trouver</span>
+      <h2 id="visitT">Venez <em>nous voir</em></h2>
+      <p class="lead">À quelques dizaines de mètres de Fin goudron Ndogbong, à Douala.</p>
+      <dl class="visit-info">
+        <div><dt>Adresse</dt><dd>Fin goudron Ndogbong, Douala<br><small>Plus Code : 3Q73+64</small></dd></div>
+        <div><dt>Horaires</dt><dd id="hoursText">Ouvre à 10:00</dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:+237678184930">6 78 18 49 30</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/237678184930" target="_blank" rel="noopener">Écrire un message</a></dd></div>
+      </dl>
     </div>
-    <div class="map rv">
-      <iframe title="Plan d'accès La Plazza, Ndogbong, Douala" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=3Q73%2B64%20Douala&z=17&output=embed"></iframe>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=3Q73%2B64%20Douala" target="_blank" rel="noopener">Itinéraire</a>
+    <div class="map rv" id="map">
+      <iframe title="Plan d'accès La Plazza, Ndogbong, Douala" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=3Q73%2B64%20Douala&z=17&output=embed"></iframe>
+      <div class="map-consent" id="mapConsent">
+        <svg aria-hidden="true"><use href="#logo-mark"/></svg>
+        <p>Le plan est fourni par Google Maps, qui peut déposer des cookies.</p>
+        <button class="btn" id="mapLoad" type="button">Afficher le plan</button>
+        <a href="cookies.html">Politique cookies</a>
+      </div>
+      <a class="btn map-go" href="https://www.google.com/maps/search/?api=1&query=3Q73%2B64%20Douala" target="_blank" rel="noopener">Itinéraire <span class="arr-i" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -256,8 +315,36 @@
   <a href="https://www.google.com/maps/search/?api=1&query=3Q73%2B64%20Douala" target="_blank" rel="noopener">Itinéraire</a>
 </nav>
 
-<footer>© <span id="yr"></span> La Plazza · Ndogbong, Douala<br><small>Photos d'illustration : Unsplash (Dick Hoogerdijk, Ivan Aviles, Ruben Ramirez, Pauline Iakovleva, Madeline Liu, Keesha's Kitchen, Edouard Tamba, Omar Hakeem, Tosan Dudun, Femoree, Mike Kenneally, Emma Miller)</small></footer>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a href="#top" class="foot-logo" aria-label="La Plazza, accueil"><svg aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-txt">La Plazza<small>Restaurant · Ndogbong</small></span></a>
+      <p>Un restaurant calme et paisible à Fin goudron Ndogbong, Douala. En salle ou à la mezzanine, prenez le temps de bien manger.</p>
+      <a class="btn" href="#reserver">Réserver une table <span class="arr-i" aria-hidden="true">→</span></a>
+    </div>
+    <nav class="foot-col" aria-label="Plan du site">
+      <h3>Le restaurant</h3>
+      <ul><li><a href="#apropos">À propos</a></li><li><a href="#espaces">Nos espaces</a></li><li><a href="#menu">La carte</a></li><li><a href="#boissons">Les boissons</a></li><li><a href="#avis">Avis clients</a></li><li><a href="#reserver">Réservation</a></li></ul>
+    </nav>
+    <div class="foot-col">
+      <h3>Nous trouver</h3>
+      <address>Fin goudron Ndogbong<br>Douala, Cameroun<br>Plus Code : 3Q73+64</address>
+      <ul><li><a href="tel:+237678184930">6 78 18 49 30</a></li><li><a href="https://wa.me/237678184930" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=3Q73%2B64%20Douala" target="_blank" rel="noopener">Itinéraire</a></li></ul>
+    </div>
+    <div class="foot-col">
+      <h3>Horaires</h3>
+      <ul class="foot-hours" id="footHours"><li><span>Tous les jours</span><b>10h – 22h</b></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© <span id="yr">2026</span> La Plazza · Tous droits réservés</p>
+    <nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cookies.html">Cookies</a><a href="conditions.html">Conditions d'utilisation</a></nav>
+  </div>
+</footer>
 
-<script src="script.js" defer></script>
+<script src="assets/js/contenu.js" defer></script>
+<script src="assets/js/photos.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/script.js" defer></script>
 </body>
 </html>

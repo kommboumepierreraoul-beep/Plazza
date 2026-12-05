@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /photos
+
+Sitemap: https://plazza-site.vercel.app/sitemap.xml

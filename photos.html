@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Photos du site · La Plazza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17301f;--moss:#3f6a3a;--mist:#f4efdf;--white:#fbf8ee;--sun:#c99a2e;--ok:#1e7b3a;--ko:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--mist);color:var(--ink);line-height:1.55;padding:40px 16px 80px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font:300 clamp(2rem,5vw,3rem)/1.1 'Fraunces',Georgia,serif}
+h2{font:500 1.4rem 'Fraunces',Georgia,serif;margin:44px 0 6px}
+.intro{max-width:70ch;margin-top:14px;color:#4d5a42}
+.steps{margin:22px 0 0;padding:20px 24px;background:var(--white);border-radius:18px;display:grid;gap:8px;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;padding-left:34px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--sun);font:600 .78rem/22px sans-serif;text-align:center}
+code{font-family:ui-monospace,monospace;font-size:.88em;background:var(--mist);padding:2px 6px;border-radius:6px}
+.sum{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.sum span{background:var(--white);padding:10px 18px;border-radius:999px;font-weight:600}
+.sum .k{color:var(--ko)}.sum .o{color:var(--ok)}
+.hint{color:#5a6650;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:14px}
+.card{background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(23,48,31,.6)}
+.pic{aspect-ratio:4/3;background:#e6dfc6;position:relative;display:grid;place-items:center;color:#8e7f52;font-size:.85rem}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;font:600 .72rem sans-serif;color:#fff;background:var(--ko)}
+.badge.ok{background:var(--ok)}
+.txt{padding:12px 14px 14px}
+.txt b{display:block;font-size:.95rem}
+.txt code{display:inline-block;margin-top:6px;word-break:break-all;user-select:all}
+.filter{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.filter button{border:1px solid rgba(23,48,31,.25);background:none;border-radius:999px;padding:8px 16px;font:600 .85rem inherit;font-family:inherit;cursor:pointer}
+.filter button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Photos du site</h1>
+  <p class="intro">Cette page liste toutes les photos utilisées par le site. Une photo <b style="color:var(--ko)">provisoire</b> est une illustration en attendant la vraie ; dès que le bon fichier est déposé, elle passe en <b style="color:var(--ok)">en place</b>.</p>
+  <ol class="steps">
+    <li>Prenez la photo et enregistrez-la au format <b>.jpg</b> (idéalement 1200 à 1600 px de large, moins de 400 Ko).</li>
+    <li>Renommez-la exactement comme indiqué sous la carte (ex. <code>poulet-dg-1.jpg</code>), en minuscules, sans espace ni accent.</li>
+    <li>Déposez-la dans le dossier indiqué (ex. <code>images/plats/</code>), puis rechargez cette page.</li>
+  </ol>
+  <p class="hint" style="margin-top:14px">Astuce : ouvrez le site avec <code>index.html?photos</code> pour voir le nom de fichier écrit directement sur chaque image.</p>
+  <div class="sum" id="sum"></div>
+  <div class="filter" id="filter"><button class="on" data-f="all">Toutes</button><button data-f="ko">À fournir</button><button data-f="ok">En place</button></div>
+  <div id="out"></div>
+</div>
+<script src="assets/js/contenu.js"></script>
+<script src="assets/js/photos.js"></script>
+<script>
+const groups={site:['Photos générales','Format paysage sauf indication. Accueil : 1920 × 1080 px.'],plats:['Plats','Format paysage 4:3 (ex. 1200 × 900 px). La photo 1 est la photo principale de la carte.'],boissons:['Boissons','Format portrait 3:4 (ex. 900 × 1200 px), boisson centrée, fond sombre ou neutre. Sans photo, un dessin élégant est affiché.']};
+const out=document.getElementById('out'),all=photoList();let ok=0,done=0;
+Object.entries(groups).forEach(([g,[title,tip]])=>{
+  out.insertAdjacentHTML('beforeend',`<h2>${title}</h2><p class="hint">Dossier <code>images/${g}/</code> · ${tip}</p><div class="grid" id="g-${g}"></div>`);
+  all.filter(p=>p.key.startsWith(g+'/')).forEach(p=>{
+    const c=document.createElement('div');c.className='card';
+    const file=p.key.split('/')[1]+PHOTO_EXT;
+    c.innerHTML=`<div class="pic"><span class="badge">…</span></div><div class="txt"><b>${p.label}</b><code>${file}</code></div>`;
+    document.getElementById('g-'+g).appendChild(c);
+    probePhoto(p.key).then(real=>{
+      const pic=c.querySelector('.pic'),b=c.querySelector('.badge');
+      c.dataset.s=real?'ok':'ko';b.className='badge'+(real?' ok':'');b.textContent=real?'✓ En place':'✗ Provisoire';
+      const src=real?photoUrl(p.key):p.provisoire;
+      if(src)pic.insertAdjacentHTML('beforeend',`<img alt="" src="${src}" loading="lazy">`);else pic.insertAdjacentHTML('beforeend','<span>Dessin automatique</span>');
+      ok+=real;done++;
+      if(done===all.length)document.getElementById('sum').innerHTML=`<span class="o">✓ ${ok} en place</span><span class="k">✗ ${all.length-ok} à fournir</span><span>${all.length} photos au total</span>`;
+    });
+  });
+});
+document.getElementById('filter').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#filter button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.s!==b.dataset.f));
+};
+</script>
+</body>
+</html>
