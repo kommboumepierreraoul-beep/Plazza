@@ -5059,3 +5059,75 @@ button.mi-name:focus-visible {
     gap: 6px 14px
   }
 }
+
+/* ----- Fiche : accompagnements, noms cliquables, crédit photo ----- */
+.mi:not(.mi-sized) button.mi-name {
+  font-size: 1.14rem;
+  border-bottom-color: rgba(201, 162, 74, .3)
+}
+
+.msides-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px
+}
+
+.msides-list .mside {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(148, 112, 31, .35);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: 500 .9rem var(--sans)
+}
+
+.msides-list .mside b {
+  font: 600 .74rem var(--sans);
+  color: var(--gold-d)
+}
+
+.msides-list .mside:hover {
+  background: rgba(201, 162, 74, .12);
+  color: var(--ink)
+}
+
+.msides-list .mside.in {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink)
+}
+
+.msides-list .mside.in b {
+  color: var(--ink)
+}
+
+.msides-list .mside[data-q]:not([data-q=""])::after {
+  content: attr(data-q);
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 700 .7rem/20px var(--sans);
+  text-align: center
+}
+
+.sc-credit {
+  margin-top: 6px;
+  font-size: .7rem;
+  color: rgba(243, 236, 217, .4)
+}
+
+.sc-credit:empty {
+  display: none
+}

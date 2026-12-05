@@ -72,7 +72,7 @@ RUBRIQUES.forEach(r=>{
   const ul=sec.querySelector('ul');
   items.forEach(d=>{
     const li=document.createElement('li');li.className='mi'+(sized(d)?' mi-sized':'');li.dataset.id=d.id;
-    const name=sized(d)?`<button class="mi-name" data-open="${d.id}">${esc(d.name)}</button>`:`<span class="mi-name">${esc(d.name)}</span>`;
+    const name=`<button class="mi-name" data-open="${d.id}">${esc(d.name)}</button>`;
     li.innerHTML=`<div class="mi-main"><div class="mi-line">${name}${sized(d)?'':`<i class="mi-dots" aria-hidden="true"></i>${priceTag(d.prix,d.aPartirDe)}`}</div>${d.desc?`<p class="mi-desc">${esc(d.desc)}</p>`:''}</div>`+
       (sized(d)
         ?`<div class="mi-sizes" role="group" aria-label="Tailles de la ${esc(d.name)}">${Object.entries(d.prix).map(([t,p])=>p
@@ -152,13 +152,15 @@ function showDrink(id){
   Object.entries(scVis).forEach(([k,v])=>v.classList.toggle('on',k===id));
   dList.querySelectorAll('.wl-item').forEach(li=>li.classList.toggle('cur',li.dataset.id===id));
   $('showcase').style.setProperty('--c',b.color);
-  $('scCat').textContent=b.cat;$('scName').textContent=b.name;$('scVol').textContent=b.vol+(b.price?' · '+money(b.price):'');
+  $('scCredit').textContent=b.credit?'Photo : '+b.credit:'';$('scCat').textContent=b.cat;$('scName').textContent=b.name;$('scVol').textContent=b.vol+(b.price?' · '+money(b.price):'');
 }
 showDrink(BOISSONS[0].id);
 
-/* Fiche détaillée d'une pizza (modal) : ingrédients et choix de la taille */
+/* Fiche détaillée d'un plat (modal) : prix, composition, taille pour les pizzas, accompagnements */
 const modal=$('modal'), mMain=$('mMain'), mThumbs=$('mThumbs'), mGal=$('mGal');
 let ms=0, mItems=[], mDish=null;
+const vis=(el,on)=>{el.style.display=on?'':'none'};
+const waMsg=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Bonjour La Plazza 👋 Je souhaite commander : ${t}. Est-ce disponible ?`)}`;
 function slide(n){
   const els=[...mMain.querySelectorAll('img')];if(!els.length)return;
   ms=(n+els.length)%els.length;
@@ -171,29 +173,45 @@ function pickSize(t){
   $('mFacts').querySelectorAll('.msz').forEach(x=>{const on=x.dataset.t===t;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
   $('mAdd').dataset.id=`${d.id}:${t}`;
   $('mPrice').textContent=money(d.prix[t]);
-  $('mWa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Bonjour La Plazza 👋 Je souhaite commander une pizza ${d.name} (${TAILLES[t].toLowerCase()}). Est-elle disponible ?`)}`;
+  $('mWa').href=waMsg(`une pizza ${d.name} (${TAILLES[t].toLowerCase()})`);
   renderCart();
 }
 async function openModal(id){
-  const d=PLATS.find(p=>p.id===id);if(!d||!sized(d))return;
+  const d=PLATS.find(p=>p.id===id);if(!d)return;
   const r=RUBRIQUES.find(x=>x.id===d.cat);mDish=d;
-  $('mCat').textContent=r.name;$('mTitle').textContent=d.name;$('mTags').innerHTML='';
-  $('mLong').textContent='Choisissez votre taille, puis ajoutez la pizza à votre sélection.';
-  const sizes=Object.entries(d.prix).filter(([,p])=>p);
-  $('mFacts').setAttribute('role','radiogroup');$('mFacts').setAttribute('aria-label','Taille');
-  $('mFacts').innerHTML=sizes.map(([t,p])=>`<div class="msz" data-t="${t}" role="radio" tabindex="0" aria-checked="false"><dt>${t} · ${TAILLES[t]}</dt><dd>${money(p)}</dd></div>`).join('');
-  const ing=d.desc?d.desc.split(/,\s*/):[];
-  $('mComp').innerHTML=ing.map(x=>`<li>${esc(x)}</li>`).join('');
-  $('mCompH').hidden=$('mComp').hidden=!ing.length;
+  $('mCat').textContent=r.name;$('mTitle').textContent=d.name;
+  $('mTags').innerHTML=d.aPartirDe?'<span>Prix à partir de</span>':'';
+  $('mLong').textContent=sized(d)?'Choisissez votre taille, puis ajoutez la pizza à votre sélection.':'';vis($('mLong'),sized(d));
+  /* composition : ingrédients de la carte, ou éléments d'une formule (« Burger + Frites ») */
+  const comp=d.desc?d.desc.split(/,\s*/):d.name.includes(' + ')?d.name.split(' + '):[];
+  $('mCompH').textContent=d.desc?'Ingrédients':'Dans la formule';
+  $('mComp').innerHTML=comp.map(x=>`<li>${esc(x)}</li>`).join('');
+  vis($('mCompH'),comp.length);vis($('mComp'),comp.length);
+  /* accompagnements proposés avec les grillades et le poulet (comme sur les cartes) */
+  const sides=['grillades','poulet'].includes(d.cat)?PLATS.filter(p=>p.cat==='accompagnements'):[];
+  $('mSidesList').innerHTML=sides.map(s=>`<button class="add mside" data-id="${s.id}" aria-label="Ajouter ${esc(s.name)}"><span>${esc(s.name)}</span><b>dès ${fmt(s.prix)} F</b></button>`).join('');
+  $('mSides').hidden=!sides.length;
   $('mTipBox').hidden=true;
-  pickSize((sizes.find(([t])=>t==='MM')||sizes[0])[0]);
+  if(sized(d)){
+    const sizes=Object.entries(d.prix).filter(([,p])=>p);
+    $('mFacts').setAttribute('role','radiogroup');$('mFacts').setAttribute('aria-label','Taille');
+    $('mFacts').innerHTML=sizes.map(([t,p])=>`<div class="msz" data-t="${t}" role="radio" tabindex="0" aria-checked="false"><dt>${t} · ${TAILLES[t]}</dt><dd>${money(p)}</dd></div>`).join('');
+    vis($('mFacts'),true);
+    pickSize((sizes.find(([t])=>t==='MM')||sizes[0])[0]);
+  }else{
+    $('mFacts').innerHTML='';vis($('mFacts'),false);
+    $('mAdd').dataset.id=d.id;
+    $('mPrice').textContent=(d.aPartirDe?'à partir de ':'')+money(d.prix);
+    $('mWa').href=waMsg(d.name);
+    renderCart();
+  }
   mItems=[];mMain.innerHTML=`<div class="mempty">${esc(d.name)}</div>`;mThumbs.innerHTML='';
   mGal.className='mgal single noimg';
   modal.querySelector('.minfo').scrollTop=0;modal.scrollTop=0;
   document.body.style.overflow='hidden';
   if(!modal.open)modal.showModal();
+  /* photo du plat si elle existe (images/plats/<id>.jpg), sinon celle de la rubrique */
   const k=`plats/${d.id}`, kr=`plats/${r.id}`;
-  /* photo de la pizza si elle existe (images/plats/<id>.jpg), sinon celle de la rubrique */
   const src=await probePhoto(k).then(ok=>ok?photoUrl(k):probePhoto(kr).then(ok2=>ok2?photoUrl(kr):r.provisoire));
   if(mDish!==d||!src)return;
   mItems=[{src,alt:d.name,cap:d.name,file:`la-plazza-${d.id}.jpg`}];
@@ -266,7 +284,7 @@ function renderCart(){
   fab.classList.toggle('on',count>0);
   document.querySelectorAll('.add').forEach(b=>{
     const q=cart.get(b.dataset.id)||0;
-    b.classList.toggle('in',q>0);if(b.classList.contains('sz'))b.dataset.q=q||'';else b.textContent=q?'Ajouté · '+q:'Ajouter';
+    b.classList.toggle('in',q>0);if(b.matches('.sz,.mside'))b.dataset.q=q||'';else b.textContent=q?'Ajouté · '+q:'Ajouter';
   });
   lines.innerHTML=items.length?'':'<p class="empty">Votre sélection est vide. Ajoutez des plats ou des boissons depuis la carte.</p>';
   items.forEach(([id,q])=>{
@@ -322,7 +340,7 @@ $('surprise').onclick=function(){
     win.classList.add('glow');win.scrollIntoView({behavior:'smooth',block:'center'});
     const d=PLATS.find(p=>p.id===win.dataset.id);
     if(sized(d))toast("Aujourd'hui : "+d.name+' !','Choisir la taille',()=>openModal(d.id));
-    else toast("Aujourd'hui : "+d.name+' !','Ajouter',()=>addItem(d.id));
+    else toast("Aujourd'hui : "+d.name+' !','Voir le plat',()=>openModal(d.id));
     btn.disabled=false;setTimeout(()=>win.classList.remove('glow'),6000);
   })();
 };

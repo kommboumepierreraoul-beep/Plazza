@@ -108,16 +108,17 @@ const CARTE_PDF = 'images/cartes/carte-la-plazza.pdf';
 /* ====== LES BOISSONS ======
    À COMPLÉTER : la carte des boissons reçue n'est qu'une miniature (112 px), les prix y sont illisibles.
    price = prix en FCFA (0 = non affiché) · vol = contenance (facultatif)
+   credit = auteur et licence de la photo (photos libres Wikimedia Commons, à retirer quand vous mettez vos propres photos)
    id = nom de la photo : images/boissons/<id>.jpg · color / shape = dessin affiché sans photo ('verre', 'bouteille', 'chope') */
 const BOISSONS = [
-  { id: 'eau',              cat: 'Boissons naturelles', name: 'Eau minérale',           vol: '', desc: '',                                color: '#b9dcec', shape: 'bouteille', price: 0 },
-  { id: 'ananas-gingembre', cat: 'Boissons naturelles', name: "Jus d'ananas-gingembre", vol: '', desc: '',              color: '#e8c547', shape: 'verre',     price: 0 },
-  { id: 'chocolat-lait',    cat: 'Boissons naturelles', name: 'Chocolat au lait',       vol: '', desc: '',                              color: '#8a5a34', shape: 'verre',     price: 0 },
-  { id: 'sodas',            cat: 'Boissons gazeuses',   name: 'Sodas',                  vol: '', desc: 'Grenadine, ananas, pamplemousse…',               color: '#c0392b', shape: 'bouteille', price: 0 },
-  { id: 'bieres-1',         cat: 'Bières',              name: 'Bières',                 vol: '', desc: '33 Export, Castel, Booster, Origin, Kadji',      color: '#d29a2a', shape: 'chope',     price: 0 },
-  { id: 'bieres-2',         cat: 'Bières',              name: 'Bières',                 vol: '', desc: 'Mutzig, Beaufort, petite Guinness',              color: '#c58a20', shape: 'chope',     price: 0 },
-  { id: 'bieres-3',         cat: 'Bières',              name: 'Grandes bières',         vol: '', desc: 'Isenbeck, Heineken, grande Guinness',            color: '#5a3a1e', shape: 'chope',     price: 0 },
-  { id: 'vin',              cat: 'Vins',                name: 'Vin blanc · Vin rouge',  vol: '', desc: '',                           color: '#7b1e3a', shape: 'verre',     price: 0 }
+  { id: 'eau',              cat: 'Boissons naturelles', name: 'Eau minérale',           vol: '', desc: '',                                color: '#b9dcec', shape: 'bouteille', price: 0, credit: 'James Tamim · CC BY-SA 4.0' },
+  { id: 'ananas-gingembre', cat: 'Boissons naturelles', name: "Jus d'ananas-gingembre", vol: '', desc: '',              color: '#e8c547', shape: 'verre',     price: 0, credit: 'B722N · CC BY-SA 4.0' },
+  { id: 'chocolat-lait',    cat: 'Boissons naturelles', name: 'Chocolat au lait',       vol: '', desc: '',                              color: '#8a5a34', shape: 'verre',     price: 0, credit: 'stevepb · CC0' },
+  { id: 'sodas',            cat: 'Boissons gazeuses',   name: 'Sodas',                  vol: '', desc: 'Grenadine, ananas, pamplemousse…',               color: '#c0392b', shape: 'bouteille', price: 0, credit: 'Paul Lowry · CC BY 4.0' },
+  { id: 'bieres-1',         cat: 'Bières',              name: '33 Export · Castel · Booster · Origin · Kadji', vol: '', desc: '',      color: '#d29a2a', shape: 'chope',     price: 0, credit: 'LeeKeoma · CC0' },
+  { id: 'bieres-2',         cat: 'Bières',              name: 'Mutzig · Beaufort · Petite Guinness', vol: '', desc: '',              color: '#c58a20', shape: 'chope',     price: 0, credit: 'Karim Abdellatif · CC BY-SA 4.0' },
+  { id: 'bieres-3',         cat: 'Bières',              name: 'Isenbeck · Heineken · Grande Guinness', vol: '', desc: '',            color: '#5a3a1e', shape: 'chope',     price: 0, credit: 'Uttamstef12 · CC BY-SA 3.0' },
+  { id: 'vin',              cat: 'Vins',                name: 'Vin blanc · Vin rouge',  vol: '', desc: '',                           color: '#7b1e3a', shape: 'verre',     price: 0, credit: 'André Karwath · CC BY-SA 2.5' }
 ];
 
 /* ====== CONTACT & HORAIRES (heure de Douala) ======
