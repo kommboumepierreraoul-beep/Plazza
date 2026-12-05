@@ -25,6 +25,7 @@ En ligne : https://plazza-site.vercel.app (déployé automatiquement par Vercel 
 │       └── script.js          interactions (menu, fiche plat, panier, réservation…)
 ├── images/
 │   ├── site/  plats/  boissons/   vraies photos (.jpg, voir images/LISEZMOI.txt)
+│   ├── cartes/                    cartes du restaurant (images + PDF complet) à télécharger
 │   └── logo/                      logo, monogramme, icônes
 ├── vercel.json                URLs propres (/cookies au lieu de /cookies.html), en-têtes
 ├── robots.txt, sitemap.xml    référencement
@@ -33,7 +34,8 @@ En ligne : https://plazza-site.vercel.app (déployé automatiquement par Vercel 
 
 ## Au quotidien
 
-- **Changer la carte, les prix ou les horaires** : `assets/js/contenu.js`.
+- **Changer la carte, les prix ou les horaires** : `assets/js/contenu.js` (RUBRIQUES, PLATS, BOISSONS, HOURS).
+- **Nouvelle carte imprimée** : remplacer l'image dans `images/cartes/` et régénérer `carte-la-plazza.pdf`.
 - **Ajouter une vraie photo** : la déposer dans `images/` avec le nom indiqué par `photos.html`
   (ou ouvrir le site avec `?photos` pour voir le nom attendu sur chaque image).
 - **Le pied de page** est recopié dans `index.html` et les 4 pages légales :

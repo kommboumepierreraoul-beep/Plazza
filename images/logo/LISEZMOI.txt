@@ -1,16 +1,12 @@
 LOGO LA PLAZZA
 ==============
 
-Un monogramme P sous une arche dorée (rappel des arches du site), avec le nom en Fraunces.
-
-logo.svg              logo complet, pour fond clair (vert + or)
-logo-clair.svg        logo complet, pour fond sombre (crème + or)
-monogramme.svg        le P seul (réseaux sociaux, tampons, étiquettes)
+logo-plazza.svg       logo du restaurant (toque, assiette, couverts, « Plazza »), vectoriel
 favicon.svg           icône de l'onglet du navigateur
-apple-touch-icon.png  icône quand on ajoute le site à l'écran d'accueil d'un téléphone
+apple-touch-icon.png  icône sur l'écran d'accueil d'un téléphone
 
-Couleurs : vert #17301F · or #C9A24A (or foncé #94701F sur fond clair) · crème #F3ECD9
-Polices  : Fraunces (titres, nom) · Manrope (textes, petites capitales)
+Ce logo a été redessiné en vectoriel d'après les cartes du restaurant (image source d'environ 60 px).
+Si vous avez le fichier original (PNG, SVG, AI ou PDF), remplacez logo-plazza.svg par celui-ci,
+ou envoyez-le pour mettre à jour le logo intégré aux pages (symbole « logo-mark » dans les fichiers HTML).
 
-Note : dans logo.svg et logo-clair.svg, le texte « La Plazza » utilise la police Fraunces.
-Pour l'impression, faites vectoriser le texte (contours) par l'imprimeur ou un graphiste.
+Les anciens fichiers logo.svg, logo-clair.svg et monogramme.svg (ancien monogramme P) ne sont plus utilisés.
