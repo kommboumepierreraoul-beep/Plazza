@@ -319,7 +319,7 @@ const openCart=o=>{
 };
 ['mode','cname','cnote'].forEach(id=>$(id).addEventListener('input',renderCart));
 fab.onclick=()=>openCart(true);scrim.onclick=$('closeCart').onclick=()=>openCart(false);
-addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeNav()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeNav();setDial(false)}});
 renderCart();
 
 /* Surprenez-moi : un plat tiré au sort dans la carte */
@@ -344,6 +344,16 @@ $('surprise').onclick=function(){
     btn.disabled=false;setTimeout(()=>win.classList.remove('glow'),6000);
   })();
 };
+
+/* Cloche d'accueil : appeler, réserver, itinéraire (survol sur ordinateur, toucher sur mobile) */
+const dial=$('dial'), dialBtn=$('dialBtn'), canHover=matchMedia('(hover:hover) and (pointer:fine)');
+function setDial(o){dial.classList.toggle('open',o);dialBtn.setAttribute('aria-expanded',o)}
+dialBtn.addEventListener('click',e=>{e.stopPropagation();setDial(canHover.matches||!dial.classList.contains('open'))});
+dial.addEventListener('mouseenter',()=>{if(canHover.matches)setDial(true)});
+dial.addEventListener('mouseleave',()=>{if(canHover.matches)setDial(false)});
+dial.addEventListener('focusout',e=>{if(!dial.contains(e.relatedTarget))setDial(false)});
+document.addEventListener('click',e=>{if(!dial.contains(e.target))setDial(false)});
+dial.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDial(false)));
 
 /* Avis */
 const qs=[...document.querySelectorAll('.quote')], dots=document.getElementById('dots');let cur=0,timer;
