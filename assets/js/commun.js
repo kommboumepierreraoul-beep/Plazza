@@ -1,4 +1,17 @@
-/* Commun à toutes les pages : année et horaires du pied de page (lus dans contenu.js) */
+/* Commun à toutes les pages : bandeau démo, année et horaires du pied de page (lus dans contenu.js) */
+
+/* Bandeau « site de démonstration » (DEMO dans contenu.js) */
+(function () {
+  if (typeof DEMO === 'undefined' || !DEMO) return;
+  const bar = document.createElement('div');
+  bar.className = 'demo-bar';
+  bar.setAttribute('role', 'note');
+  bar.innerHTML = '<span class="demo-tag">Démo</span><p><span class="demo-long">Maquette de site proposée au restaurant <b>La Plazza</b> · <i>site non officiel</i></span><span class="demo-short">Maquette proposée à <b>La Plazza</b></span></p><button type="button" aria-label="Masquer le bandeau">&times;</button>';
+  document.body.prepend(bar);
+  document.documentElement.classList.add('has-demo');
+  bar.querySelector('button').onclick = () => { bar.remove(); document.documentElement.classList.remove('has-demo'); };
+})();
+
 (function () {
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();

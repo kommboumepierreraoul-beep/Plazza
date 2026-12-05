@@ -120,6 +120,11 @@ const BOISSONS = [
   { id: 'vin',              cat: 'Vins',                name: 'Vin blanc · Vin rouge',  vol: '', desc: '',                           color: '#7b1e3a', shape: 'verre',     price: 0 }
 ];
 
+/* ====== MODE DÉMO ======
+   true = bandeau « site de démonstration » en haut de toutes les pages.
+   Passez à false quand le restaurant valide le site. */
+const DEMO = true;
+
 /* ====== CONTACT & HORAIRES (heure de Douala) ======
    Un créneau [ouverture, fermeture] par jour, de dimanche à samedi. null = fermé. */
 const WHATSAPP = '237678184930';

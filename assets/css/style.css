@@ -5419,3 +5419,110 @@ body.nav-lock .dial {
     animation: none
   }
 }
+
+/* ===== Bandeau « site de démonstration » (DEMO dans contenu.js) ===== */
+:root {
+  --demo-h: 38px
+}
+
+.demo-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: var(--demo-h);
+  padding: 0 46px 0 16px;
+  background: #0b150e;
+  border-bottom: 1px solid rgba(201, 162, 74, .45);
+  color: var(--cream);
+  font: 500 .8rem var(--sans)
+}
+
+.demo-bar p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis
+}
+
+.demo-bar b {
+  color: var(--gold)
+}
+
+.demo-bar i {
+  font-style: normal;
+  color: rgba(243, 236, 217, .6)
+}
+
+.demo-short {
+  display: none
+}
+
+.demo-tag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e0bd68, #c99a2e 55%, #a97f26);
+  color: #13261a;
+  font: 700 .62rem var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase
+}
+
+.demo-bar button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  translate: 0 -50%;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: rgba(243, 236, 217, .7);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer
+}
+
+.demo-bar button:hover {
+  background: rgba(243, 236, 217, .1);
+  color: var(--cream)
+}
+
+html.has-demo #nav {
+  top: var(--demo-h)
+}
+
+html.has-demo .lg-top {
+  top: var(--demo-h);
+  margin-top: var(--demo-h)
+}
+
+html.has-demo .filters-bar {
+  top: calc(58px + var(--demo-h))
+}
+
+html.has-demo .links {
+  top: var(--demo-h)
+}
+
+@media(max-width:820px) {
+  html.has-demo .filters-bar {
+    top: calc(54px + var(--demo-h))
+  }
+}
+
+@media(max-width:600px) {
+  .demo-long {
+    display: none
+  }
+
+  .demo-short {
+    display: inline
+  }
+}
