@@ -3,7 +3,7 @@
 Site vitrine du restaurant La Plazza (Fin goudron Ndogbong, Douala).
 HTML / CSS / JavaScript statique, sans dépendance ni étape de build.
 
-En ligne : https://plazza-site.vercel.app (déployé automatiquement par Vercel à chaque push sur `main`).
+En ligne : https://laplazza.vercel.app (déployé automatiquement par Vercel à chaque push sur `main`).
 
 ## Structure
 
@@ -41,4 +41,4 @@ En ligne : https://plazza-site.vercel.app (déployé automatiquement par Vercel 
 - **Le pied de page** est recopié dans `index.html` et les 4 pages légales :
   modifier les 5 fichiers en cas de changement.
 - **Nom de domaine** : si le site passe sur un domaine personnalisé, remplacer
-  `plazza-site.vercel.app` dans `index.html` (canonical, og:url), `robots.txt` et `sitemap.xml`.
+  `laplazza.vercel.app` dans `index.html` (canonical, og:url), `robots.txt` et `sitemap.xml`.

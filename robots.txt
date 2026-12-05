@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /photos
 
-Sitemap: https://plazza-site.vercel.app/sitemap.xml
+Sitemap: https://laplazza.vercel.app/sitemap.xml
