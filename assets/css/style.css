@@ -4597,10 +4597,6 @@ mark.todo {
   margin-bottom: 24px
 }
 
-.rub-accompagnements .rub-head {
-  grid-template-columns: 1fr
-}
-
 .rub-pic {
   position: relative;
   aspect-ratio: 16/9;

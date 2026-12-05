@@ -63,7 +63,7 @@ RUBRIQUES.forEach(r=>{
   const items=PLATS.filter(d=>d.cat===r.id);if(!items.length)return;
   const sec=document.createElement('section');
   sec.className='rub rub-'+r.id;sec.dataset.cat=r.id;sec.id='carte-'+r.id;
-  sec.innerHTML=`<header class="rub-head">${r.provisoire!==null?`<div class="rub-pic" data-zoom="plats"><img alt="${esc(r.name)}" loading="lazy" decoding="async"></div>`:''}
+  sec.innerHTML=`<header class="rub-head"><div class="rub-pic" data-zoom="plats"><img alt="${esc(r.name)}" loading="lazy" decoding="async"></div>
     <div class="rub-txt"><span class="eyebrow">${items.length} choix</span><h3>${esc(r.name)}</h3>${r.intro?`<p>${esc(r.intro)}</p>`:''}
     ${r.id==='pizzas'?`<div class="sizes-legend">${Object.entries(TAILLES).map(([k,v])=>`<span><b>${k}</b>${v}</span>`).join('')}</div>`:''}</div></header>
     <ul class="mi-list"></ul>`;
@@ -152,7 +152,7 @@ function showDrink(id){
   Object.entries(scVis).forEach(([k,v])=>v.classList.toggle('on',k===id));
   dList.querySelectorAll('.wl-item').forEach(li=>li.classList.toggle('cur',li.dataset.id===id));
   $('showcase').style.setProperty('--c',b.color);
-  $('scCredit').textContent=b.credit?'Photo : '+b.credit:'';$('scCat').textContent=b.cat;$('scName').textContent=b.name;$('scVol').textContent=b.vol+(b.price?' · '+money(b.price):'');
+  $('scCat').textContent=b.cat;$('scName').textContent=b.name;$('scVol').textContent=b.vol+(b.price?' · '+money(b.price):'');
 }
 showDrink(BOISSONS[0].id);
 
