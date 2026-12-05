@@ -4526,3 +4526,604 @@ mark.todo {
   gap: 12px;
   margin-top: 30px
 }
+
+/* ===================== V2 ===================== */
+
+/* ----- Logo réel (proportions 184 × 166) ----- */
+.logo-mark {
+  width: 46px;
+  height: 42px
+}
+
+.hero-mark {
+  width: 104px;
+  height: 94px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .3))
+}
+
+.links-logo svg {
+  width: 44px;
+  height: 40px
+}
+
+.res-head svg {
+  width: 38px;
+  height: 34px
+}
+
+.map-consent svg {
+  width: 84px;
+  height: 76px
+}
+
+.foot-logo svg {
+  width: 62px;
+  height: 56px
+}
+
+.nf-mark {
+  width: 120px;
+  height: auto
+}
+
+/* ----- En-tête de la carte : deux boutons ----- */
+.board .sec-head .surprise {
+  margin: 26px 5px 0;
+  text-decoration: none
+}
+
+.board .sec-head .surprise svg {
+  width: 16px;
+  height: 16px
+}
+
+/* ----- La carte par rubriques ----- */
+.carte-list {
+  display: grid;
+  gap: clamp(46px, 7vw, 80px);
+  padding: 22px 0 6px
+}
+
+.rub.hide {
+  display: none
+}
+
+.rub-head {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) 1.1fr;
+  align-items: center;
+  gap: clamp(22px, 4vw, 52px);
+  margin-bottom: 24px
+}
+
+.rub-pic {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  outline: 1px solid rgba(201, 162, 74, .35);
+  outline-offset: 5px;
+  background: linear-gradient(145deg, #1f3a28, #142a1c)
+}
+
+.rub-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .8s var(--ease), transform 1.4s var(--ease)
+}
+
+.rub-pic img.ok {
+  opacity: 1
+}
+
+.rub-pic:hover img {
+  transform: scale(1.04)
+}
+
+.rub-txt .eyebrow {
+  color: var(--gold)
+}
+
+.rub-txt h3 {
+  margin: 12px 0 8px;
+  font: 300 clamp(2.1rem, 4.4vw, 3rem)/1.05 var(--serif);
+  color: var(--cream)
+}
+
+.rub-txt p {
+  font: italic 300 1.08rem/1.5 var(--serif);
+  color: rgba(243, 236, 217, .66)
+}
+
+.sizes-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+  font-size: .84rem;
+  color: rgba(243, 236, 217, .72)
+}
+
+.sizes-legend b {
+  margin-right: 7px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--gold)
+}
+
+.mi-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(30px, 5vw, 64px);
+  list-style: none;
+  border-top: 1px solid rgba(201, 162, 74, .22)
+}
+
+.rub-pizzas .mi-list {
+  grid-template-columns: 1fr
+}
+
+.mi {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 20px;
+  margin: 0 -10px;
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(243, 236, 217, .07);
+  border-radius: 10px;
+  transition: background .3s, box-shadow .3s
+}
+
+.mi:hover {
+  background: rgba(201, 162, 74, .06)
+}
+
+.mi.glow {
+  background: rgba(201, 162, 74, .16);
+  box-shadow: inset 0 0 0 1px var(--gold)
+}
+
+.mi-main {
+  min-width: 0
+}
+
+.mi-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px
+}
+
+.mi-name {
+  font: 400 1.14rem/1.3 var(--serif);
+  color: var(--cream)
+}
+
+button.mi-name {
+  all: unset;
+  font: 400 1.35rem/1.3 var(--serif);
+  color: var(--cream);
+  border-bottom: 1px dotted rgba(201, 162, 74, .55);
+  cursor: pointer;
+  transition: color .3s
+}
+
+button.mi-name:hover {
+  color: var(--gold)
+}
+
+button.mi-name:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px
+}
+
+.mi-dots {
+  flex: 1;
+  min-width: 14px;
+  border-bottom: 1px dotted rgba(201, 162, 74, .45);
+  transform: translateY(-4px)
+}
+
+.mi-price {
+  font: 500 1rem var(--sans);
+  color: var(--gold);
+  white-space: nowrap
+}
+
+.mi-price small {
+  font-size: .74em;
+  opacity: .8
+}
+
+.mi-desc {
+  margin-top: 3px;
+  font: italic 300 .96rem/1.45 var(--serif);
+  color: rgba(243, 236, 217, .58)
+}
+
+.mi .mi-add {
+  margin: 0;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 74, .6);
+  font-size: .74rem;
+  letter-spacing: .04em
+}
+
+.mi .mi-add:hover,
+.mi .mi-add.in {
+  background: var(--gold);
+  color: var(--ink)
+}
+
+.mi-sizes {
+  display: flex;
+  gap: 8px
+}
+
+.mi-sizes .sz {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-width: 82px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(201, 162, 74, .5);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+  transition: background .3s, border-color .3s, color .3s
+}
+
+.mi-sizes .sz b {
+  font: 600 .64rem var(--sans);
+  letter-spacing: .16em;
+  color: var(--gold)
+}
+
+.mi-sizes .sz span {
+  font: 400 1.06rem var(--serif)
+}
+
+.mi-sizes .sz:hover {
+  background: rgba(201, 162, 74, .14);
+  border-color: var(--gold);
+  color: var(--cream)
+}
+
+.mi-sizes .sz.in {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink)
+}
+
+.mi-sizes .sz.in b {
+  color: var(--ink)
+}
+
+.mi-sizes .sz[data-q]:not([data-q=""])::after {
+  content: attr(data-q);
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 700 .7rem/20px var(--sans);
+  text-align: center
+}
+
+.mi-sizes .sz.off {
+  opacity: .3;
+  border-style: dashed;
+  cursor: default
+}
+
+.carte-note {
+  margin-top: 30px;
+  text-align: center;
+  font-size: .82rem;
+  color: rgba(243, 236, 217, .5)
+}
+
+@media(max-width:760px) {
+  .rub-head {
+    grid-template-columns: 1fr;
+    gap: 18px
+  }
+
+  .rub-pic {
+    aspect-ratio: 2/1;
+    outline-offset: 4px
+  }
+
+  .mi-list {
+    grid-template-columns: 1fr
+  }
+
+  .mi-sized {
+    grid-template-columns: 1fr
+  }
+
+  .mi-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr)
+  }
+
+  .mi-sizes .sz {
+    min-width: 0
+  }
+
+  button.mi-name {
+    font-size: 1.22rem
+  }
+}
+
+/* ----- Cartes à télécharger ----- */
+.cards-dl {
+  position: relative;
+  margin-top: clamp(56px, 8vw, 96px);
+  padding-top: clamp(44px, 6vw, 72px);
+  border-top: 1px solid rgba(201, 162, 74, .22)
+}
+
+.cards-head {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center
+}
+
+.cards-head .eyebrow {
+  color: var(--gold)
+}
+
+.cards-head h3 {
+  margin: 14px 0 10px;
+  font: 300 clamp(1.9rem, 4vw, 2.7rem)/1.1 var(--serif);
+  color: var(--cream)
+}
+
+.cards-head h3 em {
+  font-style: italic;
+  color: var(--gold)
+}
+
+.cards-head p {
+  margin-bottom: 24px;
+  color: rgba(243, 236, 217, .66)
+}
+
+.cards-head .btn svg {
+  width: 18px;
+  height: 18px
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px
+}
+
+.card-dl {
+  margin: 0
+}
+
+.card-pic {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #1f3a28;
+  outline: 1px solid rgba(201, 162, 74, .35);
+  outline-offset: 5px;
+  box-shadow: 0 26px 44px -28px rgba(0, 0, 0, .9);
+  cursor: zoom-in;
+  transition: transform .5s var(--ease)
+}
+
+.card-pic:hover {
+  transform: translateY(-4px)
+}
+
+.card-pic img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 361/510;
+  object-fit: cover
+}
+
+.card-dl figcaption {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  text-align: center
+}
+
+.card-dl figcaption b {
+  font: 400 1.08rem var(--serif);
+  color: var(--cream)
+}
+
+.card-dl figcaption span {
+  display: flex;
+  justify-content: center;
+  gap: 18px
+}
+
+.card-zoom,
+.card-dl figcaption a {
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  padding: 0;
+  color: var(--gold);
+  font: 600 .7rem var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .3s
+}
+
+.card-zoom:hover,
+.card-dl figcaption a:hover {
+  color: var(--cream)
+}
+
+@media(max-width:820px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px 16px
+  }
+}
+
+/* ----- Fiche pizza : choix de la taille ----- */
+#mFacts {
+  grid-template-columns: repeat(3, 1fr)
+}
+
+#mFacts .msz {
+  padding: 12px 12px;
+  border-right: 1px solid rgba(148, 112, 31, .28);
+  cursor: pointer;
+  transition: background .3s
+}
+
+#mFacts .msz:last-child {
+  border-right: 0
+}
+
+#mFacts .msz:hover {
+  background: rgba(201, 162, 74, .08)
+}
+
+#mFacts .msz.on {
+  background: rgba(201, 162, 74, .18);
+  box-shadow: inset 0 -2px 0 var(--gold)
+}
+
+#mFacts .msz dd {
+  font: 400 1.05rem var(--serif)
+}
+
+#mFacts .msz:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px
+}
+
+.chips li {
+  padding: 6px 14px
+}
+
+.rub {
+  padding: 0
+}
+
+/* la visionneuse agrandit aussi les petites images (cartes du menu) */
+.lb-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none
+}
+
+@media(max-width:820px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .card-dl figcaption b {
+    font-size: .95rem
+  }
+
+  .card-dl figcaption span {
+    flex-wrap: wrap;
+    gap: 6px 14px
+  }
+}
+
+/* ----- Fiche : accompagnements, noms cliquables, crédit photo ----- */
+.mi:not(.mi-sized) button.mi-name {
+  font-size: 1.14rem;
+  border-bottom-color: rgba(201, 162, 74, .3)
+}
+
+.msides-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px
+}
+
+.msides-list .mside {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(148, 112, 31, .35);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: 500 .9rem var(--sans)
+}
+
+.msides-list .mside b {
+  font: 600 .74rem var(--sans);
+  color: var(--gold-d)
+}
+
+.msides-list .mside:hover {
+  background: rgba(201, 162, 74, .12);
+  color: var(--ink)
+}
+
+.msides-list .mside.in {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink)
+}
+
+.msides-list .mside.in b {
+  color: var(--ink)
+}
+
+.msides-list .mside[data-q]:not([data-q=""])::after {
+  content: attr(data-q);
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 700 .7rem/20px var(--sans);
+  text-align: center
+}
+
+.sc-credit {
+  margin-top: 6px;
+  font-size: .7rem;
+  color: rgba(243, 236, 217, .4)
+}
+
+.sc-credit:empty {
+  display: none
+}

@@ -43,39 +43,66 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* Espaces : « Réserver ici » pré-remplit le formulaire */
 document.querySelectorAll('[data-space]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`input[name=espace][value="${a.dataset.space}"]`);if(r)r.checked=true}));
 
-/* Menu : grille filtrable */
+/* Menu : la carte par rubriques */
 const money=n=>n.toLocaleString('fr-FR')+' FCFA';
+const fmt=n=>n.toLocaleString('fr-FR');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ITEMS=Object.fromEntries([...PLATS.map(d=>[d.id,{...d,kind:'plat'}]),...BOISSONS.map(b=>[b.id,{...b,kind:'boisson'}])]);
+const sized=d=>typeof d.prix==='object';
+/* tout ce qui peut aller dans « Ma sélection » (une pizza = une entrée par taille) */
+const ITEMS={};
+PLATS.forEach(d=>{
+  if(sized(d))Object.entries(d.prix).forEach(([t,p])=>{if(p)ITEMS[`${d.id}:${t}`]={...d,name:`${d.name} (${t})`,price:p,kind:'plat'}});
+  else ITEMS[d.id]={...d,price:d.prix,kind:'plat'};
+});
+BOISSONS.forEach(b=>ITEMS[b.id]={...b,kind:'boisson'});
 const cart=new Map();
 const list=$('menuList'), fEl=$('filters');
-const spice=n=>n?'🌶️'.repeat(n):'Doux';
-PLATS.forEach(d=>{
-  const a=document.createElement('article');
-  a.className='dish'+(d.tags.includes('Signature')?' sig':'');a.dataset.cat=d.cat;a.dataset.id=d.id;
-  a.innerHTML=`<button class="ph" data-open="${d.id}" aria-label="Voir la fiche : ${esc(d.name)}"><img alt="" decoding="async" loading="lazy" draggable="false"><span class="ph-n">${d.photos.length>1?d.photos.length+' photos':''}</span></button>
-  <div class="tags">${d.tags.map(t=>`<span class="${t==='Signature'?'star':''}">${esc(t)}</span>`).join('')}</div>
-  <div class="body"><div class="meta"><span>${esc(d.cat)}</span>${d.time?`<span>${esc(d.time)}</span>`:''}<span>${spice(d.spice)}</span></div>
-  <h3><button class="ttl" data-open="${d.id}">${esc(d.name)}</button></h3><p>${esc(d.desc)}</p>
-  <div class="row">${d.price?`<span class="price">${money(d.price)}</span>`:''}<button class="more2" data-open="${d.id}">Détails</button><button class="add" data-id="${d.id}">Ajouter</button></div></div>`;
-  const im=a.querySelector('.ph img');
-  im.addEventListener('load',()=>im.classList.add('ok'));
-  setPhoto(im,`plats/${d.id}-1`,d.photos[0],()=>{a.querySelector('.ph').classList.add('noimg');im.remove()});
-  list.appendChild(a);
+const priceTag=(n,from)=>`<span class="mi-price">${from?'<small>dès </small>':''}${fmt(n)}<small> F</small></span>`;
+RUBRIQUES.forEach(r=>{
+  const items=PLATS.filter(d=>d.cat===r.id);if(!items.length)return;
+  const sec=document.createElement('section');
+  sec.className='rub rub-'+r.id;sec.dataset.cat=r.id;sec.id='carte-'+r.id;
+  sec.innerHTML=`<header class="rub-head"><div class="rub-pic" data-zoom="plats"><img alt="${esc(r.name)}" loading="lazy" decoding="async"></div>
+    <div class="rub-txt"><span class="eyebrow">${items.length} choix</span><h3>${esc(r.name)}</h3>${r.intro?`<p>${esc(r.intro)}</p>`:''}
+    ${r.id==='pizzas'?`<div class="sizes-legend">${Object.entries(TAILLES).map(([k,v])=>`<span><b>${k}</b>${v}</span>`).join('')}</div>`:''}</div></header>
+    <ul class="mi-list"></ul>`;
+  const img=sec.querySelector('.rub-pic img');
+  if(img){img.addEventListener('load',()=>img.classList.add('ok'));setPhoto(img,`plats/${r.id}`,r.provisoire,()=>sec.querySelector('.rub-pic').remove())}
+  const ul=sec.querySelector('ul');
+  items.forEach(d=>{
+    const li=document.createElement('li');li.className='mi'+(sized(d)?' mi-sized':'');li.dataset.id=d.id;
+    const name=`<button class="mi-name" data-open="${d.id}">${esc(d.name)}</button>`;
+    li.innerHTML=`<div class="mi-main"><div class="mi-line">${name}${sized(d)?'':`<i class="mi-dots" aria-hidden="true"></i>${priceTag(d.prix,d.aPartirDe)}`}</div>${d.desc?`<p class="mi-desc">${esc(d.desc)}</p>`:''}</div>`+
+      (sized(d)
+        ?`<div class="mi-sizes" role="group" aria-label="Tailles de la ${esc(d.name)}">${Object.entries(d.prix).map(([t,p])=>p
+            ?`<button class="add sz" data-id="${d.id}:${t}" aria-label="Ajouter ${esc(d.name)}, ${TAILLES[t].toLowerCase()}, ${fmt(p)} FCFA"><b>${t}</b><span>${fmt(p)}</span></button>`
+            :`<span class="sz off" aria-hidden="true"><b>${t}</b><span>—</span></span>`).join('')}</div>`
+        :`<button class="add mi-add" data-id="${d.id}" aria-label="Ajouter ${esc(d.name)}">Ajouter</button>`);
+    ul.appendChild(li);
+  });
+  list.appendChild(sec);
 });
-list.classList.add('all');
-const cats=['Tout',...new Set(PLATS.map(d=>d.cat))];
-cats.forEach((c,i)=>{
-  const b=document.createElement('button'),n=c==='Tout'?PLATS.length:PLATS.filter(d=>d.cat===c).length;
-  b.innerHTML=`${esc(c)}<small>${n}</small>`;b.setAttribute('aria-pressed',!i);if(!i)b.className='on';
+[{id:'all',name:'Toute la carte'},...RUBRIQUES.filter(r=>PLATS.some(d=>d.cat===r.id))].forEach((r,i)=>{
+  const b=document.createElement('button'),n=r.id==='all'?PLATS.length:PLATS.filter(d=>d.cat===r.id).length;
+  b.innerHTML=`${esc(r.name)}<small>${n}</small>`;b.setAttribute('aria-pressed',!i);if(!i)b.className='on';b.dataset.cat=r.id;
   b.onclick=()=>{
     fEl.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
-    list.querySelectorAll('.dish').forEach(it=>it.classList.toggle('hide',!(c==='Tout'||it.dataset.cat===c)));list.classList.toggle('all',c==='Tout');
+    list.querySelectorAll('.rub').forEach(s=>s.classList.toggle('hide',!(r.id==='all'||s.dataset.cat===r.id)));
     b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    if(list.getBoundingClientRect().top<0)list.scrollIntoView({behavior:'smooth'});
   };
   fEl.appendChild(b);
 });
+
+/* Cartes du restaurant : consulter et télécharger */
+$('cardsGrid').innerHTML=CARTES.map(c=>{
+  const f='la-plazza-'+c.file.split('/').pop();
+  return `<figure class="card-dl"><button class="card-pic" aria-label="Agrandir la carte ${esc(c.name)}"><img src="${c.file}" alt="Carte ${esc(c.name)}" data-file="${f}" loading="lazy"></button>
+    <figcaption><b>${esc(c.name)}</b><span><button class="card-zoom" type="button">Agrandir</button><a href="${c.file}" download="${f}">Télécharger</a></span></figcaption></figure>`;
+}).join('');
+$('cardsGrid').addEventListener('click',e=>{const z=e.target.closest('.card-zoom');if(z)z.closest('figure').querySelector('img').click()});
+$('pdfDl').href=CARTE_PDF;
 
 /* Boissons : carte façon « carte des vins » + vitrine */
 let svgN=0;
@@ -111,7 +138,7 @@ const dList=$('drinkList'), scV=$('scVisual'), scVis={};
   const ul=g.querySelector('ul');
   BOISSONS.filter(b=>b.cat===cat).forEach(b=>{
     const li=document.createElement('li');li.className='wl-item';li.dataset.id=b.id;
-    li.innerHTML=`<span class="wl-thumb"></span><div class="wl-main"><div class="wl-line"><span class="wl-name">${esc(b.name)}</span><i class="wl-dots" aria-hidden="true"></i><span class="wl-vol">${esc(b.vol)}</span>${b.price?`<span class="wl-price">${money(b.price)}</span>`:''}</div><p class="wl-desc">${esc(b.desc)}</p></div><button class="add wl-add" data-id="${b.id}" aria-label="Ajouter ${esc(b.name)}">Ajouter</button>`;
+    li.innerHTML=`<span class="wl-thumb"></span><div class="wl-main"><div class="wl-line"><span class="wl-name">${esc(b.name)}</span>${b.vol||b.price?`<i class="wl-dots" aria-hidden="true"></i><span class="wl-vol">${esc(b.vol)}</span>`:''}${b.price?`<span class="wl-price">${money(b.price)}</span>`:''}</div>${b.desc?`<p class="wl-desc">${esc(b.desc)}</p>`:''}</div><button class="add wl-add" data-id="${b.id}" aria-label="Ajouter ${esc(b.name)}">Ajouter</button>`;
     li.querySelector('.wl-thumb').appendChild(drinkVisual(b));
     const show=()=>showDrink(b.id);
     li.addEventListener('pointerenter',show);li.addEventListener('focusin',show);
@@ -129,9 +156,11 @@ function showDrink(id){
 }
 showDrink(BOISSONS[0].id);
 
-/* Fiche détaillée (modal) */
+/* Fiche détaillée d'un plat (modal) : prix, composition, taille pour les pizzas, accompagnements */
 const modal=$('modal'), mMain=$('mMain'), mThumbs=$('mThumbs'), mGal=$('mGal');
-let ms=0, mItems=[];
+let ms=0, mItems=[], mDish=null;
+const vis=(el,on)=>{el.style.display=on?'':'none'};
+const waMsg=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Bonjour La Plazza 👋 Je souhaite commander : ${t}. Est-ce disponible ?`)}`;
 function slide(n){
   const els=[...mMain.querySelectorAll('img')];if(!els.length)return;
   ms=(n+els.length)%els.length;
@@ -139,38 +168,65 @@ function slide(n){
   [...mThumbs.children].forEach((t,k)=>t.classList.toggle('on',k===ms));
   $('mCount').textContent=`${ms+1} / ${els.length}`;
 }
+function pickSize(t){
+  const d=mDish;
+  $('mFacts').querySelectorAll('.msz').forEach(x=>{const on=x.dataset.t===t;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+  $('mAdd').dataset.id=`${d.id}:${t}`;
+  $('mPrice').textContent=money(d.prix[t]);
+  $('mWa').href=waMsg(`une pizza ${d.name} (${TAILLES[t].toLowerCase()})`);
+  renderCart();
+}
 async function openModal(id){
-  const d=ITEMS[id];if(!d||d.kind!=='plat')return;
-  $('mCat').textContent=d.cat;$('mTitle').textContent=d.name;$('mLong').textContent=d.long||d.desc;
-  $('mTags').innerHTML=d.tags.map(t=>`<span class="${t==='Signature'?'star':''}">${esc(t)}</span>`).join('');
-  $('mFacts').innerHTML=[['Préparation',d.time],['Piment',spice(d.spice)],['Portion',d.portion],['Accompagnements',d.sides]].filter(f=>f[1]).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
-  $('mComp').innerHTML=d.comp.map(([e,n])=>`<li><span aria-hidden="true">${e}</span>${esc(n)}</li>`).join('');
-  $('mTip').textContent=d.tip||'';$('mTipBox').hidden=!d.tip;
-  $('mPrice').textContent=d.price?money(d.price):'';
-  $('mAdd').dataset.id=id;
-  $('mWa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour La Plazza 👋 Je suis intéressé(e) par : "+d.name+". Est-il disponible aujourd'hui ?")}`;
+  const d=PLATS.find(p=>p.id===id);if(!d)return;
+  const r=RUBRIQUES.find(x=>x.id===d.cat);mDish=d;
+  $('mCat').textContent=r.name;$('mTitle').textContent=d.name;
+  $('mTags').innerHTML=d.aPartirDe?'<span>Prix à partir de</span>':'';
+  $('mLong').textContent=sized(d)?'Choisissez votre taille, puis ajoutez la pizza à votre sélection.':'';vis($('mLong'),sized(d));
+  /* composition : ingrédients de la carte, ou éléments d'une formule (« Burger + Frites ») */
+  const comp=d.desc?d.desc.split(/,\s*/):d.name.includes(' + ')?d.name.split(' + '):[];
+  $('mCompH').textContent=d.desc?'Ingrédients':'Dans la formule';
+  $('mComp').innerHTML=comp.map(x=>`<li>${esc(x)}</li>`).join('');
+  vis($('mCompH'),comp.length);vis($('mComp'),comp.length);
+  /* accompagnements proposés avec les grillades et le poulet (comme sur les cartes) */
+  const sides=['grillades','poulet'].includes(d.cat)?PLATS.filter(p=>p.cat==='accompagnements'):[];
+  $('mSidesList').innerHTML=sides.map(s=>`<button class="add mside" data-id="${s.id}" aria-label="Ajouter ${esc(s.name)}"><span>${esc(s.name)}</span><b>dès ${fmt(s.prix)} F</b></button>`).join('');
+  $('mSides').hidden=!sides.length;
+  $('mTipBox').hidden=true;
+  if(sized(d)){
+    const sizes=Object.entries(d.prix).filter(([,p])=>p);
+    $('mFacts').setAttribute('role','radiogroup');$('mFacts').setAttribute('aria-label','Taille');
+    $('mFacts').innerHTML=sizes.map(([t,p])=>`<div class="msz" data-t="${t}" role="radio" tabindex="0" aria-checked="false"><dt>${t} · ${TAILLES[t]}</dt><dd>${money(p)}</dd></div>`).join('');
+    vis($('mFacts'),true);
+    pickSize((sizes.find(([t])=>t==='MM')||sizes[0])[0]);
+  }else{
+    $('mFacts').innerHTML='';vis($('mFacts'),false);
+    $('mAdd').dataset.id=d.id;
+    $('mPrice').textContent=(d.aPartirDe?'à partir de ':'')+money(d.prix);
+    $('mWa').href=waMsg(d.name);
+    renderCart();
+  }
   mItems=[];mMain.innerHTML=`<div class="mempty">${esc(d.name)}</div>`;mThumbs.innerHTML='';
   mGal.className='mgal single noimg';
   modal.querySelector('.minfo').scrollTop=0;modal.scrollTop=0;
-  renderCart();
   document.body.style.overflow='hidden';
   if(!modal.open)modal.showModal();
-  const srcs=(await Promise.all(d.photos.map((p,n)=>{const k=`plats/${d.id}-${n+1}`;return probePhoto(k).then(r=>r?photoUrl(k):p)}))).filter(Boolean);
-  if($('mAdd').dataset.id!==id||!srcs.length)return;
-  mItems=srcs.map((s,n)=>({src:s,alt:d.name,cap:d.name+(srcs.length>1?` · photo ${n+1}`:''),file:`la-plazza-${d.id}-${n+1}.jpg`}));
-  mMain.innerHTML=srcs.map(s=>`<img alt="${esc(d.name)}" src="${s}">`).join('');
-  mThumbs.innerHTML=srcs.length>1?srcs.map((s,n)=>`<button aria-label="Photo ${n+1}"><img alt="" src="${s}"></button>`).join(''):'';
-  [...mThumbs.children].forEach((b,k)=>b.onclick=()=>slide(k));
-  mGal.className='mgal'+(srcs.length<2?' single':'');
+  /* photo du plat si elle existe (images/plats/<id>.jpg), sinon celle de la rubrique */
+  const k=`plats/${d.id}`, kr=`plats/${r.id}`;
+  const src=await probePhoto(k).then(ok=>ok?photoUrl(k):probePhoto(kr).then(ok2=>ok2?photoUrl(kr):r.provisoire));
+  if(mDish!==d||!src)return;
+  mItems=[{src,alt:d.name,cap:d.name,file:`la-plazza-${d.id}.jpg`}];
+  mMain.innerHTML=`<img alt="${esc(d.name)}" src="${src}">`;
+  mGal.className='mgal single';
   slide(0);
 }
+$('mFacts').addEventListener('click',e=>{const s=e.target.closest('.msz');if(s)pickSize(s.dataset.t)});
+$('mFacts').addEventListener('keydown',e=>{const s=e.target.closest('.msz');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickSize(s.dataset.t)}});
 function closeModal(){modal.classList.add('out');setTimeout(()=>{modal.close();modal.classList.remove('out')},240)}
 modal.addEventListener('close',()=>{document.body.style.overflow=''});
 modal.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 modal.querySelector('.mclose').onclick=closeModal;
 $('gp').onclick=()=>slide(ms-1);$('gn').onclick=()=>slide(ms+1);
-modal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')slide(ms-1);if(e.key==='ArrowRight')slide(ms+1)});
 mMain.addEventListener('click',e=>{if(e.target.tagName==='IMG')openLB(mItems,ms)});
 $('mZoom').onclick=()=>openLB(mItems,ms);
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openModal(o.dataset.open)});
@@ -215,7 +271,7 @@ document.addEventListener('click',e=>{
   const img=e.target.closest('[data-zoom] img');if(!img||!img.src)return;
   const g=img.closest('[data-zoom]').dataset.zoom, seen=new Set();
   const list=[...document.querySelectorAll(`[data-zoom="${g}"] img`)].filter(i=>i.src&&!seen.has(i.src)&&seen.add(i.src))
-    .map(i=>({src:i.currentSrc||i.src,alt:i.alt,cap:i.alt,file:'la-plazza-'+(i.dataset.photo||'photo').split('/').pop()+'.jpg'}));
+    .map(i=>({src:i.currentSrc||i.src,alt:i.alt,cap:i.alt,file:i.dataset.file||'la-plazza-'+(i.dataset.photo||'photo').split('/').pop()+'.jpg'}));
   openLB(list,list.findIndex(x=>x.src===(img.currentSrc||img.src)));
 });
 
@@ -228,7 +284,7 @@ function renderCart(){
   fab.classList.toggle('on',count>0);
   document.querySelectorAll('.add').forEach(b=>{
     const q=cart.get(b.dataset.id)||0;
-    b.classList.toggle('in',q>0);b.textContent=q?'Ajouté · '+q:'Ajouter';
+    b.classList.toggle('in',q>0);if(b.matches('.sz,.mside'))b.dataset.q=q||'';else b.textContent=q?'Ajouté · '+q:'Ajouter';
   });
   lines.innerHTML=items.length?'':'<p class="empty">Votre sélection est vide. Ajoutez des plats ou des boissons depuis la carte.</p>';
   items.forEach(([id,q])=>{
@@ -266,7 +322,7 @@ fab.onclick=()=>openCart(true);scrim.onclick=$('closeCart').onclick=()=>openCart
 addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeNav()}});
 renderCart();
 
-/* Surprenez-moi */
+/* Surprenez-moi : un plat tiré au sort dans la carte */
 let tt;
 function toast(msg,label,fn){
   $('toastMsg').textContent=msg;const b=$('toastBtn');b.textContent=label||'';b.style.display=fn?'':'none';b.onclick=()=>{fn&&fn();$('toast').classList.remove('on')};
@@ -275,21 +331,17 @@ function toast(msg,label,fn){
 $('surprise').onclick=function(){
   const btn=this;btn.disabled=true;
   fEl.firstChild.click();
-  const cards=[...list.children], steps=12+Math.floor(Math.random()*6), win=Math.floor(Math.random()*cards.length);
-  list.scrollIntoView({behavior:'smooth',block:'start'});
-  let n=0,last=-1;
+  const rows=[...list.querySelectorAll('.mi')].filter(li=>!li.closest('.rub-accompagnements'));
+  const win=rows[Math.floor(Math.random()*rows.length)];
+  let n=0;
   (function tick(){
-    cards.forEach(c=>c.classList.remove('glow'));
-    let k=n===steps?win:Math.floor(Math.random()*cards.length);
-    if(k===last&&n!==steps)k=(k+1)%cards.length;last=k;
-    const c=cards[k];c.classList.add('glow');
-    if(n===steps){
-      c.scrollIntoView({behavior:'smooth',block:'center'});
-      const id=c.dataset.id;
-      toast("Aujourd'hui : "+ITEMS[id].name+' !','Voir le plat',()=>openModal(id));
-      btn.disabled=false;setTimeout(()=>c.classList.remove('glow'),6000);return;
-    }
-    n++;setTimeout(tick,140+n*25);
+    rows.forEach(li=>li.classList.remove('glow'));
+    if(n<10){rows[Math.floor(Math.random()*rows.length)].classList.add('glow');n++;setTimeout(tick,90+n*12);return}
+    win.classList.add('glow');win.scrollIntoView({behavior:'smooth',block:'center'});
+    const d=PLATS.find(p=>p.id===win.dataset.id);
+    if(sized(d))toast("Aujourd'hui : "+d.name+' !','Choisir la taille',()=>openModal(d.id));
+    else toast("Aujourd'hui : "+d.name+' !','Voir le plat',()=>openModal(d.id));
+    btn.disabled=false;setTimeout(()=>win.classList.remove('glow'),6000);
   })();
 };
 

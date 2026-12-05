@@ -8,7 +8,7 @@ const photoUrl = key => PHOTO_DIR + key + PHOTO_EXT;
 /* Toutes les photos attendues : [{key, label, provisoire}] */
 function photoList() {
   const out = Object.entries(PHOTOS_SITE).map(([key, v]) => ({ key, ...v }));
-  PLATS.forEach(d => d.photos.forEach((p, n) => out.push({ key: `plats/${d.id}-${n + 1}`, label: `${d.name} · photo ${n + 1}${n ? '' : ' (principale)'}`, provisoire: p })));
+  RUBRIQUES.forEach(r => out.push({ key: `plats/${r.id}`, label: `Rubrique ${r.name}`, provisoire: r.provisoire }));
   BOISSONS.forEach(b => out.push({ key: `boissons/${b.id}`, label: b.name, provisoire: null }));
   return out;
 }

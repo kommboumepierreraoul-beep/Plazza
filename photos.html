@@ -56,7 +56,7 @@ code{font-family:ui-monospace,monospace;font-size:.88em;background:var(--mist);p
 <script src="assets/js/contenu.js"></script>
 <script src="assets/js/photos.js"></script>
 <script>
-const groups={site:['Photos générales','Format paysage sauf indication. Accueil : 1920 × 1080 px.'],plats:['Plats','Format paysage 4:3 (ex. 1200 × 900 px). La photo 1 est la photo principale de la carte.'],boissons:['Boissons','Format portrait 3:4 (ex. 900 × 1200 px), boisson centrée, fond sombre ou neutre. Sans photo, un dessin élégant est affiché.']};
+const groups={site:['Photos générales','Format paysage sauf indication. Accueil : 1920 × 1080 px.'],plats:['Rubriques de la carte','Une photo par rubrique, format paysage 16:9 (ex. 1600 × 900 px). Facultatif : une photo pour une pizza précise (ex. plazza-jones.jpg) apparaît dans sa fiche.'],boissons:['Boissons','Format portrait 3:4 (ex. 900 × 1200 px), boisson centrée, fond sombre ou neutre. Sans photo, un dessin élégant est affiché.']};
 const out=document.getElementById('out'),all=photoList();let ok=0,done=0;
 Object.entries(groups).forEach(([g,[title,tip]])=>{
   out.insertAdjacentHTML('beforeend',`<h2>${title}</h2><p class="hint">Dossier <code>images/${g}/</code> · ${tip}</p><div class="grid" id="g-${g}"></div>`);
