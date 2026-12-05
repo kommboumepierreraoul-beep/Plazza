@@ -26,6 +26,7 @@ En ligne : https://laplazza.vercel.app (déployé automatiquement par Vercel à 
 ├── images/
 │   ├── site/  plats/  boissons/   vraies photos (.jpg, voir images/LISEZMOI.txt)
 │   ├── cartes/                    cartes du restaurant (images + PDF complet) à télécharger
+│   ├── qr/                        QR code du site (PNG, SVG, avec logo) + carte de table A6 à imprimer
 │   └── logo/                      logo, monogramme, icônes
 ├── vercel.json                URLs propres (/cookies au lieu de /cookies.html), en-têtes
 ├── robots.txt, sitemap.xml    référencement
